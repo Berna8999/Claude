@@ -42,8 +42,14 @@
           linear-gradient(90deg, rgba(74,130,196,.10) 1px, transparent 1px);
         background-size: 60px 60px;
       }
-      #intro-logo { position: absolute; left: 50%; top: 640px; width: 680px; transform: translate(-50%, -50%); }
-      #intro-line { position: absolute; left: 50%; top: 955px; width: 480px; height: 4px; margin-left: -240px; background: var(--blue); }
+      #intro-logo { position: absolute; left: 50%; top: 520px; width: 470px; transform: translate(-50%, -50%); }
+      #intro-kicker { position: absolute; left: 0; right: 0; top: 742px; text-align: center; font-family: var(--font-display); font-weight: 600; font-size: 34px; letter-spacing: .24em; text-transform: uppercase; color: var(--blue-deep); }
+      #intro-sols { position: absolute; left: 140px; right: 140px; top: 820px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+      .sol { font-family: var(--font-display); font-weight: 700; font-size: 50px; line-height: 1.12; color: #12263f; text-transform: uppercase; letter-spacing: .06em; }
+      .sol-sys { margin-top: 6px; font-size: 40px; color: #fff; background: var(--blue); border-radius: 14px; padding: 6px 22px; letter-spacing: .03em; }
+      #sol-subs { display: flex; gap: 10px; margin-top: 8px; }
+      #sol-subs span { font-family: var(--font-display); font-weight: 600; font-size: 28px; color: var(--blue-deep); border: 2px solid var(--blue); border-radius: 999px; padding: 4px 16px; display: inline-block; }
+      #intro-line { position: absolute; left: 50%; top: 795px; width: 480px; height: 4px; margin-left: -240px; background: var(--blue); }
       #intro-tag {
         position: absolute; left: 0; right: 0; top: 985px; text-align: center;
         font-family: var(--font-display); font-weight: 600; font-size: 48px; line-height: 1.3;
@@ -218,18 +224,26 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="81.25" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="93" data-width="1080" data-height="1920">
 
       <!-- 1 · LOGO -->
-      <section id="s-intro" class="clip" data-start="0" data-duration="5.8" data-track-index="0">
+      <section id="s-intro" class="clip" data-start="0" data-duration="10.35" data-track-index="0">
         <div id="intro-grid"></div>
         <img id="intro-logo" src="assets/logo.png" alt="Options Engenharia" />
         <div id="intro-line"></div>
-        <div id="intro-tag"><span>Engenharia</span><span>Inspeção</span><span>Segurança</span></div>
+        <div id="intro-kicker">Conheça nossas soluções</div>
+        <div id="intro-sols">
+          <div class="sol" id="sol-1">Engenharia</div>
+          <div class="sol" id="sol-2">Inspeções</div>
+          <div class="sol" id="sol-3">Calibrações</div>
+          <div class="sol" id="sol-4">Segurança</div>
+          <div class="sol sol-sys" id="sol-5">Sistema de gestão de ativos</div>
+          <div id="sol-subs"><span id="sub-1">Documental</span><span id="sub-2">Equipamentos</span><span id="sub-3">Vencimentos</span></div>
+        </div>
       </section>
 
       <!-- 2 · SERVIÇOS (01 NR · 02 Projetos · 03 Inspeção) -->
-      <section id="s-serv" class="clip" data-start="5.75" data-duration="25.25" data-track-index="1">
+      <section id="s-serv" class="clip" data-start="10.3" data-duration="25.25" data-track-index="1">
         <div class="glow-bg" id="serv-bg"></div>
         <div class="head">
           <div class="kicker" id="serv-kicker">O que fazemos</div>
@@ -273,7 +287,7 @@
       </section>
 
       <!-- 3 · ABERTURA DOS ENSAIOS NÃO DESTRUTIVOS (parte do item 03) -->
-      <section id="s-end" class="clip" data-start="48.6" data-duration="5.41" data-track-index="2">
+      <section id="s-end" class="clip" data-start="53.15" data-duration="5.41" data-track-index="2">
         <div class="glow-bg"></div>
         <div class="head">
           <div class="kicker" id="end-kicker">03 · Inspeção</div>
@@ -288,7 +302,7 @@
       </section>
 
       <!-- 4 · PARTÍCULAS MAGNÉTICAS -->
-      <section id="s-mt" class="clip ndt" data-start="53.95" data-duration="6.01" data-track-index="3">
+      <section id="s-mt" class="clip ndt" data-start="58.5" data-duration="6.01" data-track-index="3">
         <div class="stage" id="mt-stage">
           <canvas id="mt-canvas" width="1080" height="1920"></canvas>
           <svg class="over" viewBox="0 0 1080 1920">
@@ -307,7 +321,7 @@
       </section>
 
       <!-- 5 · LÍQUIDO PENETRANTE -->
-      <section id="s-pt" class="clip ndt" data-start="59.9" data-duration="5.51" data-track-index="4">
+      <section id="s-pt" class="clip ndt" data-start="64.45" data-duration="5.51" data-track-index="4">
         <div class="stage" id="pt-stage"><canvas id="pt-canvas" width="1080" height="1920"></canvas></div>
         <div class="vignette" data-layout-allow-occlusion></div>
         <div class="head">
@@ -320,7 +334,7 @@
       </section>
 
       <!-- 6 · INSPEÇÃO VISUAL -->
-      <section id="s-vt" class="clip ndt" data-start="65.34" data-duration="5.23" data-track-index="5">
+      <section id="s-vt" class="clip ndt" data-start="69.89" data-duration="5.23" data-track-index="5">
         <div class="stage" id="vt-stage"><canvas id="vt-canvas" width="1080" height="1920"></canvas></div>
         <div class="vignette" data-layout-allow-occlusion></div>
         <div class="head">
@@ -335,7 +349,7 @@
       </section>
 
       <!-- 7 · MEDIÇÃO DE ESPESSURA -->
-      <section id="s-ut" class="clip ndt" data-start="70.5" data-duration="5.6" data-track-index="6">
+      <section id="s-ut" class="clip ndt" data-start="75.05" data-duration="5.6" data-track-index="6">
         <div class="stage" id="ut-stage"><canvas id="ut-canvas" width="1080" height="1920"></canvas></div>
         <div class="vignette" data-layout-allow-occlusion></div>
         <div class="head">
@@ -350,7 +364,7 @@
       </section>
 
       <!-- 7c · PLATAFORMA (textos; o vídeo fica em #plat-wrap, fora da seção temporizada) -->
-      <section id="s-plat" class="clip" data-start="31" data-duration="17.6" data-track-index="13">
+      <section id="s-plat" class="clip" data-start="35.55" data-duration="17.6" data-track-index="13">
         <div class="glow-bg" id="plat-bg"></div>
         <div class="head">
           <div class="kicker" id="plat-kicker">04 · Gestão de ativos</div>
@@ -362,13 +376,14 @@
       </section>
 
       <!-- 8 · ENCERRAMENTO -->
-      <section id="s-out" class="clip" data-start="76.1" data-duration="5.15" data-track-index="7">
+      <section id="s-out" class="clip" data-start="80.65" data-duration="12.35" data-track-index="7">
         <img id="out-logo" src="assets/logo.png" alt="Options Engenharia" />
         <div id="out-chips">
           <span class="chip">Normas NR</span>
           <span class="chip">Projetos sob medida</span>
           <span class="chip">Inspeção mecânica</span>
           <span class="chip">Ensaios não destrutivos</span>
+          <span class="chip">Gestão de ativos</span>
         </div>
         <div id="out-cta">Fale com a gente</div>
       </section>
@@ -377,16 +392,16 @@
         <div id="plat-frame">
           <div id="plat-bar"><i></i><i></i><i></i><span data-layout-ignore>sistema.optionsengenharia.com.br</span></div>
           <div id="plat-view">
-            <video class="plat-v" id="pv-a" src="assets/plat-a.mp4" muted playsinline data-start="31" data-duration="6.4" data-track-index="90"></video>
-            <video class="plat-v" id="pv-b" src="assets/plat-b.mp4" muted playsinline data-start="37.4" data-duration="5.7" data-track-index="91"></video>
-            <video class="plat-v" id="pv-c" src="assets/plat-c.mp4" muted playsinline data-start="43.1" data-duration="5.5" data-track-index="92"></video>
+            <video class="plat-v" id="pv-a" src="assets/plat-a.mp4" muted playsinline data-start="35.55" data-duration="6.4" data-track-index="90"></video>
+            <video class="plat-v" id="pv-b" src="assets/plat-b.mp4" muted playsinline data-start="41.95" data-duration="5.7" data-track-index="91"></video>
+            <video class="plat-v" id="pv-c" src="assets/plat-c.mp4" muted playsinline data-start="47.65" data-duration="5.5" data-track-index="92"></video>
             <div id="plat-hl"></div>
           </div>
         </div>
       </div>
 
       <!-- LOGO FIXO: só durante os tópicos, por baixo das transições -->
-      <div id="logo-fixo" class="clip" data-start="5.75" data-duration="70.35" data-track-index="40" data-layout-allow-safe-zone data-layout-allow-occlusion>
+      <div id="logo-fixo" class="clip" data-start="10.3" data-duration="70.35" data-track-index="40" data-layout-allow-safe-zone data-layout-allow-occlusion>
         <div id="logo-badge" data-layout-allow-safe-zone><img src="assets/logo-branco.png" alt="Options Engenharia" /></div>
       </div>
 
@@ -400,84 +415,90 @@
           <img src="assets/boneco-b.png" width="590" height="1100" alt="Apresentador Options" />
           <div class="jaw" id="jaw-b" style="left:160px;top:315px;width:190px;height:90px;background:url(assets/boneco-b.png) -160px -315px / 590px 1100px no-repeat"></div>
         </div></div></div>
-        <div class="slot" id="slot-g1"><video class="cena" id="v-g1" src="assets/cena-g1.webm" muted playsinline data-start="5.55" data-duration="2.6" data-track-index="70"></video></div>
-        <div class="slot" id="slot-g2"><video class="cena" id="v-g2" src="assets/cena-g2.webm" muted playsinline data-start="14.1" data-duration="5.8" data-track-index="71"></video></div>
-        <div class="slot" id="slot-g3"><video class="cena" id="v-g3" src="assets/cena-g3.webm" muted playsinline data-start="48.55" data-duration="5.4" data-track-index="72"></video></div>
-        <div class="slot" id="slot-g4"><video class="cena" id="v-g4" src="assets/cena-g4.webm" muted playsinline data-start="60.1" data-duration="5.2" data-track-index="73"></video></div>
-        <div class="slot" id="slot-g5"><video class="cena" id="v-g5" src="assets/cena-g5.webm" muted playsinline data-start="70.6" data-duration="5.45" data-track-index="74"></video></div>
-        <div class="slot" id="slot-r5"><video class="cena" id="v-r5" src="assets/cena-r5.webm" muted playsinline data-start="65.33" data-duration="5.2" data-track-index="76"></video></div>
-        <div class="slot" id="slot-r6"><video class="cena" id="v-r6" src="assets/cena-r6.webm" muted playsinline data-start="76.03" data-duration="1.85" data-track-index="77"></video></div>
-        <div class="slot" id="slot-p1"><video class="cena" id="v-p1" src="assets/cena-p1.webm" muted playsinline data-start="26.0" data-duration="6.0" data-track-index="100"></video></div>
-        <div class="slot" id="slot-p2"><video class="cena" id="v-p2" src="assets/cena-p2.webm" muted playsinline data-start="31.0" data-duration="6.4" data-track-index="101"></video></div>
-        <div class="slot" id="slot-p3"><video class="cena" id="v-p3" src="assets/cena-p3.webm" muted playsinline data-start="37.4" data-duration="5.7" data-track-index="102"></video></div>
-        <div class="slot" id="slot-p4"><video class="cena" id="v-p4" src="assets/cena-p4.webm" muted playsinline data-start="43.1" data-duration="5.5" data-track-index="103"></video></div>
-        <div class="slot" id="slot-r1"><video class="cena" id="v-r1" src="assets/cena-r1.webm" muted playsinline data-start="0" data-duration="6" data-track-index="50"></video></div>
-        <div class="slot" id="slot-r2"><video class="cena" id="v-r2" src="assets/cena-r2.webm" muted playsinline data-start="8.13" data-duration="6" data-track-index="51"></video></div>
-        <div class="slot" id="slot-r3"><video class="cena" id="v-r3" src="assets/cena-r3.webm" muted playsinline data-start="19.88" data-duration="6" data-track-index="52"></video></div>
-        <div class="slot" id="slot-r4"><video class="cena" id="v-r4" src="assets/cena-r4.webm" muted playsinline data-start="53.91" data-duration="6" data-track-index="53"></video></div>
-        <div class="slot" id="slot-g6"><video class="cena" id="v-g6" src="assets/cena-g6.webm" muted playsinline data-start="77.25" data-duration="4" data-track-index="54"></video></div>
+        <div class="slot" id="slot-g1"><video class="cena" id="v-g1" src="assets/cena-g1.webm" muted playsinline data-start="10.1" data-duration="2.6" data-track-index="70"></video></div>
+        <div class="slot" id="slot-g2"><video class="cena" id="v-g2" src="assets/cena-g2.webm" muted playsinline data-start="18.65" data-duration="5.8" data-track-index="71"></video></div>
+        <div class="slot" id="slot-g3"><video class="cena" id="v-g3" src="assets/cena-g3.webm" muted playsinline data-start="53.1" data-duration="5.4" data-track-index="72"></video></div>
+        <div class="slot" id="slot-g4"><video class="cena" id="v-g4" src="assets/cena-g4.webm" muted playsinline data-start="64.65" data-duration="5.2" data-track-index="73"></video></div>
+        <div class="slot" id="slot-g5"><video class="cena" id="v-g5" src="assets/cena-g5.webm" muted playsinline data-start="75.15" data-duration="5.45" data-track-index="74"></video></div>
+        <div class="slot" id="slot-r5"><video class="cena" id="v-r5" src="assets/cena-r5.webm" muted playsinline data-start="69.88" data-duration="5.2" data-track-index="76"></video></div>
+        <div class="slot" id="slot-p1"><video class="cena" id="v-p1" src="assets/cena-p1.webm" muted playsinline data-start="30.55" data-duration="6" data-track-index="100"></video></div>
+        <div class="slot" id="slot-p2"><video class="cena" id="v-p2" src="assets/cena-p2.webm" muted playsinline data-start="35.55" data-duration="6.4" data-track-index="101"></video></div>
+        <div class="slot" id="slot-p3"><video class="cena" id="v-p3" src="assets/cena-p3.webm" muted playsinline data-start="41.95" data-duration="5.7" data-track-index="102"></video></div>
+        <div class="slot" id="slot-p4"><video class="cena" id="v-p4" src="assets/cena-p4.webm" muted playsinline data-start="47.65" data-duration="5.5" data-track-index="103"></video></div>
+        <div class="slot" id="slot-n1"><video class="cena" id="v-n1" src="assets/cena-n1.webm" muted playsinline data-start="0" data-duration="10.04" data-track-index="120"></video></div>
+        <div class="slot" id="end-r"><div class="slot" id="end-r-in" style="transform-origin:200px 1500px">
+          <img class="cena" id="idle-r" src="assets/n3-parado.png" alt="" />
+          <video class="cena" id="v-n3" src="assets/cena-n3.webm" muted playsinline data-start="80.75" data-duration="10.04" data-track-index="121"></video>
+        </div></div>
+        <div class="slot" id="end-g"><div class="slot" id="end-g-in" style="transform-origin:880px 1500px">
+          <img class="cena" id="idle-g" src="assets/n2-parado.png" alt="" style="left:441px" />
+          <video class="cena" id="v-n2" src="assets/cena-n2.webm" muted playsinline data-start="89.45" data-duration="3.55" data-track-index="122" style="left:441px"></video>
+        </div></div>
+        <div class="slot" id="slot-r2"><video class="cena" id="v-r2" src="assets/cena-r2.webm" muted playsinline data-start="12.68" data-duration="6" data-track-index="51"></video></div>
+        <div class="slot" id="slot-r3"><video class="cena" id="v-r3" src="assets/cena-r3.webm" muted playsinline data-start="24.43" data-duration="6" data-track-index="52"></video></div>
+        <div class="slot" id="slot-r4"><video class="cena" id="v-r4" src="assets/cena-r4.webm" muted playsinline data-start="58.46" data-duration="6" data-track-index="53"></video></div>
       </div>
 
       <!-- TRANSIÇÕES -->
-      <div id="wipe1" class="wipe clip" data-start="5.2" data-duration="1.2" data-track-index="8"></div>
-      <div id="wipe2" class="wipe clip" data-start="48.05" data-duration="1.2" data-track-index="9"></div>
-      <div id="wq1" class="wipe dark clip" data-start="53.65" data-duration="0.7" data-track-index="8"></div>
-      <div id="wq2" class="wipe dark clip" data-start="59.6" data-duration="0.7" data-track-index="9"></div>
-      <div id="wq3" class="wipe dark clip" data-start="64.97" data-duration="0.7" data-track-index="8"></div>
-      <div id="wq4" class="wipe dark clip" data-start="70.15" data-duration="0.7" data-track-index="9"></div>
-      <div id="wq5" class="wipe dark clip" data-start="30.7" data-duration="0.7" data-track-index="9"></div>
-      <div id="wipe3" class="wipe clip" data-start="75.55" data-duration="1.2" data-track-index="8"></div>
+      <div id="wipe1" class="wipe clip" data-start="9.75" data-duration="1.2" data-track-index="8"></div>
+      <div id="wipe2" class="wipe clip" data-start="52.6" data-duration="1.2" data-track-index="9"></div>
+      <div id="wq1" class="wipe dark clip" data-start="58.2" data-duration="0.7" data-track-index="8"></div>
+      <div id="wq2" class="wipe dark clip" data-start="64.15" data-duration="0.7" data-track-index="9"></div>
+      <div id="wq3" class="wipe dark clip" data-start="69.52" data-duration="0.7" data-track-index="8"></div>
+      <div id="wq4" class="wipe dark clip" data-start="74.7" data-duration="0.7" data-track-index="9"></div>
+      <div id="wq5" class="wipe dark clip" data-start="35.25" data-duration="0.7" data-track-index="9"></div>
+      <div id="wipe3" class="wipe clip" data-start="80.1" data-duration="1.2" data-track-index="8"></div>
 
       <!-- ÁUDIO -->
-      <audio id="a-r1" src="assets/cena-r1.m4a" data-start="0" data-duration="6" data-track-index="60" data-volume="0.4"></audio>
-      <audio id="a-r2" src="assets/cena-r2.m4a" data-start="8.13" data-duration="6" data-track-index="61" data-volume="0.4"></audio>
-      <audio id="a-r3" src="assets/cena-r3.m4a" data-start="19.88" data-duration="6" data-track-index="62" data-volume="0.4" data-fade-out="0.25"></audio>
-      <audio id="a-r4" src="assets/cena-r4.m4a" data-start="53.91" data-duration="6" data-track-index="63" data-volume="0.4"></audio>
-      <audio id="a-g6" src="assets/cena-g6.m4a" data-start="77.25" data-duration="4" data-track-index="64" data-volume="0.4"></audio>
-      <audio id="a-g1" src="assets/cena-g1.m4a" data-start="5.55" data-duration="2.6" data-track-index="80" data-volume="0.6" data-fade-out="0.2"></audio>
-      <audio id="a-g2" src="assets/cena-g2.m4a" data-start="14.1" data-duration="5.8" data-track-index="81" data-volume="0.4" data-fade-out="0.2"></audio>
-      <audio id="a-g3" src="assets/cena-g3.m4a" data-start="48.55" data-duration="5.4" data-track-index="82" data-volume="0.4" data-fade-out="0.2"></audio>
-      <audio id="a-g4" src="assets/cena-g4.m4a" data-start="60.1" data-duration="5.2" data-track-index="83" data-volume="0.4" data-fade-out="0.2"></audio>
-      <audio id="a-g5" src="assets/cena-g5.m4a" data-start="70.6" data-duration="5.45" data-track-index="84" data-volume="0.4" data-fade-out="0.2"></audio>
-      <audio id="a-r5" src="assets/cena-r5.m4a" data-start="65.33" data-duration="5.2" data-track-index="86" data-volume="0.4" data-fade-out="0.2"></audio>
-      <audio id="a-r6" src="assets/cena-r6.m4a" data-start="76.03" data-duration="1.18" data-track-index="87" data-volume="0.4"></audio>
-      <audio id="a-c4" src="assets/card.m4a" data-start="26" data-duration="0.8" data-track-index="94" data-volume="0.6"></audio>
-      <audio id="a-wq5" src="assets/whoosh.m4a" data-start="30.65" data-duration="1.2" data-track-index="95" data-volume="0.35"></audio>
-      <audio id="a-pk1" src="assets/check.m4a" data-start="31.55" data-duration="0.48" data-track-index="96" data-volume="0.4"></audio>
-      <audio id="a-pk2" src="assets/check.m4a" data-start="37.5" data-duration="0.48" data-track-index="97" data-volume="0.4"></audio>
-      <audio id="a-pk3" src="assets/check.m4a" data-start="43.2" data-duration="0.48" data-track-index="98" data-volume="0.4"></audio>
-      <audio id="a-p1" src="assets/cena-p1.m4a" data-start="26.0" data-duration="6.0" data-track-index="110" data-volume="0.9" data-fade-out="0.2"></audio>
-      <audio id="a-p2" src="assets/cena-p2.m4a" data-start="31.0" data-duration="6.4" data-track-index="111" data-volume="0.4" data-fade-out="0.2"></audio>
-      <audio id="a-p3" src="assets/cena-p3.m4a" data-start="37.4" data-duration="5.7" data-track-index="112" data-volume="0.4" data-fade-out="0.2"></audio>
-      <audio id="a-p4" src="assets/cena-p4.m4a" data-start="43.1" data-duration="5.5" data-track-index="113" data-volume="0.4" data-fade-out="0.2"></audio>
-      <audio id="a-music" src="assets/musica-bed.m4a" data-start="0" data-duration="81.25" data-track-index="11" data-volume="1"></audio>
+      <audio id="a-r2" src="assets/cena-r2.m4a" data-start="12.68" data-duration="6" data-track-index="61" data-volume="0.4"></audio>
+      <audio id="a-r3" src="assets/cena-r3.m4a" data-start="24.43" data-duration="6" data-track-index="62" data-volume="0.4" data-fade-out="0.25"></audio>
+      <audio id="a-r4" src="assets/cena-r4.m4a" data-start="58.46" data-duration="6" data-track-index="63" data-volume="0.4"></audio>
+      <audio id="a-g1" src="assets/cena-g1.m4a" data-start="10.1" data-duration="2.6" data-track-index="80" data-volume="0.6" data-fade-out="0.2"></audio>
+      <audio id="a-g2" src="assets/cena-g2.m4a" data-start="18.65" data-duration="5.8" data-track-index="81" data-volume="0.4" data-fade-out="0.2"></audio>
+      <audio id="a-g3" src="assets/cena-g3.m4a" data-start="53.1" data-duration="5.4" data-track-index="82" data-volume="0.4" data-fade-out="0.2"></audio>
+      <audio id="a-g4" src="assets/cena-g4.m4a" data-start="64.65" data-duration="5.2" data-track-index="83" data-volume="0.4" data-fade-out="0.2"></audio>
+      <audio id="a-g5" src="assets/cena-g5.m4a" data-start="75.15" data-duration="5.45" data-track-index="84" data-volume="0.4" data-fade-out="0.2"></audio>
+      <audio id="a-r5" src="assets/cena-r5.m4a" data-start="69.88" data-duration="5.2" data-track-index="86" data-volume="0.4" data-fade-out="0.2"></audio>
+      <audio id="a-c4" src="assets/card.m4a" data-start="30.55" data-duration="0.8" data-track-index="94" data-volume="0.6"></audio>
+      <audio id="a-wq5" src="assets/whoosh.m4a" data-start="35.2" data-duration="1.2" data-track-index="95" data-volume="0.35"></audio>
+      <audio id="a-pk1" src="assets/check.m4a" data-start="36.1" data-duration="0.48" data-track-index="96" data-volume="0.4"></audio>
+      <audio id="a-pk2" src="assets/check.m4a" data-start="42.05" data-duration="0.48" data-track-index="97" data-volume="0.4"></audio>
+      <audio id="a-pk3" src="assets/check.m4a" data-start="47.75" data-duration="0.48" data-track-index="98" data-volume="0.4"></audio>
+      <audio id="a-p1" src="assets/cena-p1.m4a" data-start="30.55" data-duration="6" data-track-index="110" data-volume="0.9" data-fade-out="0.2"></audio>
+      <audio id="a-p2" src="assets/cena-p2.m4a" data-start="35.55" data-duration="6.4" data-track-index="111" data-volume="0.4" data-fade-out="0.2"></audio>
+      <audio id="a-p3" src="assets/cena-p3.m4a" data-start="41.95" data-duration="5.7" data-track-index="112" data-volume="0.4" data-fade-out="0.2"></audio>
+      <audio id="a-p4" src="assets/cena-p4.m4a" data-start="47.65" data-duration="5.5" data-track-index="113" data-volume="0.4" data-fade-out="0.2"></audio>
+      <audio id="a-n1" src="assets/cena-n1.m4a" data-start="0" data-duration="10.04" data-track-index="130" data-volume="0.6100000143051147"></audio>
+      <audio id="a-n3" src="assets/cena-n3.m4a" data-start="80.75" data-duration="8.8" data-track-index="131" data-volume="0.5199999809265137" data-fade-out="0.2"></audio>
+      <audio id="a-n2" src="assets/cena-n2.m4a" data-start="89.45" data-duration="2.6" data-track-index="132" data-volume="1.8" data-fade-out="0.2"></audio>
+      <audio id="a-music" src="assets/musica-bed.m4a" data-start="0" data-duration="93" data-track-index="11" data-volume="1"></audio>
       <audio id="a-hit1" src="assets/impacto.m4a" data-start="0" data-duration="3" data-track-index="12" data-volume="0.7"></audio>
-      <audio id="a-wh1" src="assets/whoosh.m4a" data-start="5.15" data-duration="1.2" data-track-index="13" data-volume="0.55"></audio>
-      <audio id="a-c1" src="assets/card.m4a" data-start="8.39" data-duration="0.8" data-track-index="14" data-volume="0.6"></audio>
-      <audio id="a-c2" src="assets/card.m4a" data-start="14.15" data-duration="0.8" data-track-index="15" data-volume="0.6"></audio>
-      <audio id="a-c3" src="assets/card.m4a" data-start="20.15" data-duration="0.8" data-track-index="16" data-volume="0.6"></audio>
-      <audio id="a-wh2" src="assets/whoosh.m4a" data-start="48" data-duration="1.2" data-track-index="17" data-volume="0.55"></audio>
-      <audio id="a-k1" src="assets/check.m4a" data-start="49.48" data-duration="0.48" data-track-index="18" data-volume="0.35"></audio>
-      <audio id="a-k2" src="assets/check.m4a" data-start="50.09" data-duration="0.48" data-track-index="19" data-volume="0.35"></audio>
-      <audio id="a-k3" src="assets/check.m4a" data-start="50.7" data-duration="0.48" data-track-index="20" data-volume="0.35"></audio>
-      <audio id="a-k4" src="assets/check.m4a" data-start="51.32" data-duration="0.48" data-track-index="21" data-volume="0.35"></audio>
-      <audio id="a-wq1" src="assets/whoosh.m4a" data-start="53.65" data-duration="1.2" data-track-index="22" data-volume="0.35"></audio>
-      <audio id="a-lim" src="assets/limalha.m4a" data-start="54.14" data-duration="2" data-track-index="23" data-volume="3.5" data-fade-out="0.4"></audio>
-      <audio id="a-ima" src="assets/ima.m4a" data-start="54.7" data-duration="3.6" data-track-index="24" data-volume="0.8" data-fade-out="1"></audio>
-      <audio id="a-uv" src="assets/uv.m4a" data-start="57.17" data-duration="2.48" data-track-index="25" data-volume="0.9"></audio>
-      <audio id="a-wq2" src="assets/whoosh.m4a" data-start="59.6" data-duration="1.2" data-track-index="26" data-volume="0.35"></audio>
-      <audio id="a-spr1" src="assets/spray.m4a" data-start="59.85" data-duration="1.4" data-track-index="27" data-volume="2.2" data-fade-out="0.2"></audio>
-      <audio id="a-pano" src="assets/pano.m4a" data-start="61.24" data-duration="1" data-track-index="28" data-volume="2.5"></audio>
-      <audio id="a-spr2" src="assets/spray.m4a" data-start="62.1" data-duration="1.4" data-track-index="29" data-volume="2.2" data-media-start="1.0" data-fade-out="0.3"></audio>
-      <audio id="a-wq3" src="assets/whoosh.m4a" data-start="64.97" data-duration="1.2" data-track-index="30" data-volume="0.35"></audio>
-      <audio id="a-lan" src="assets/lanterna.m4a" data-start="65.47" data-duration="2" data-track-index="31" data-volume="2.4"></audio>
-      <audio id="a-v1" src="assets/check.m4a" data-start="66.87" data-duration="0.48" data-track-index="32" data-volume="0.45"></audio>
-      <audio id="a-v2" src="assets/check.m4a" data-start="67.69" data-duration="0.48" data-track-index="33" data-volume="0.45"></audio>
-      <audio id="a-v3" src="assets/check.m4a" data-start="68.51" data-duration="0.48" data-track-index="34" data-volume="0.45"></audio>
-      <audio id="a-wq4" src="assets/whoosh.m4a" data-start="70.15" data-duration="1.2" data-track-index="35" data-volume="0.35"></audio>
-      <audio id="a-ut" src="assets/ultrassom.m4a" data-start="71.01" data-duration="3" data-track-index="36" data-volume="0.6"></audio>
-      <audio id="a-wh3" src="assets/whoosh.m4a" data-start="75.5" data-duration="1.2" data-track-index="37" data-volume="0.55"></audio>
-      <audio id="a-hit2" src="assets/impacto.m4a" data-start="76.15" data-duration="3" data-track-index="38" data-volume="0.6"></audio>
+      <audio id="a-wh1" src="assets/whoosh.m4a" data-start="9.7" data-duration="1.2" data-track-index="13" data-volume="0.55"></audio>
+      <audio id="a-c1" src="assets/card.m4a" data-start="12.94" data-duration="0.8" data-track-index="14" data-volume="0.6"></audio>
+      <audio id="a-c2" src="assets/card.m4a" data-start="18.7" data-duration="0.8" data-track-index="15" data-volume="0.6"></audio>
+      <audio id="a-c3" src="assets/card.m4a" data-start="24.7" data-duration="0.8" data-track-index="16" data-volume="0.6"></audio>
+      <audio id="a-wh2" src="assets/whoosh.m4a" data-start="52.55" data-duration="1.2" data-track-index="17" data-volume="0.55"></audio>
+      <audio id="a-k1" src="assets/check.m4a" data-start="54.03" data-duration="0.48" data-track-index="18" data-volume="0.35"></audio>
+      <audio id="a-k2" src="assets/check.m4a" data-start="54.64" data-duration="0.48" data-track-index="19" data-volume="0.35"></audio>
+      <audio id="a-k3" src="assets/check.m4a" data-start="55.25" data-duration="0.48" data-track-index="20" data-volume="0.35"></audio>
+      <audio id="a-k4" src="assets/check.m4a" data-start="55.87" data-duration="0.48" data-track-index="21" data-volume="0.35"></audio>
+      <audio id="a-wq1" src="assets/whoosh.m4a" data-start="58.2" data-duration="1.2" data-track-index="22" data-volume="0.35"></audio>
+      <audio id="a-lim" src="assets/limalha.m4a" data-start="58.69" data-duration="2" data-track-index="23" data-volume="3.5" data-fade-out="0.4"></audio>
+      <audio id="a-ima" src="assets/ima.m4a" data-start="59.25" data-duration="3.6" data-track-index="24" data-volume="0.8" data-fade-out="1"></audio>
+      <audio id="a-uv" src="assets/uv.m4a" data-start="61.72" data-duration="2.48" data-track-index="25" data-volume="0.9"></audio>
+      <audio id="a-wq2" src="assets/whoosh.m4a" data-start="64.15" data-duration="1.2" data-track-index="26" data-volume="0.35"></audio>
+      <audio id="a-spr1" src="assets/spray.m4a" data-start="64.4" data-duration="1.4" data-track-index="27" data-volume="2.2" data-fade-out="0.2"></audio>
+      <audio id="a-pano" src="assets/pano.m4a" data-start="65.79" data-duration="1" data-track-index="28" data-volume="2.5"></audio>
+      <audio id="a-spr2" src="assets/spray.m4a" data-start="66.65" data-duration="1.4" data-track-index="29" data-volume="2.2" data-media-start="1.0" data-fade-out="0.3"></audio>
+      <audio id="a-wq3" src="assets/whoosh.m4a" data-start="69.52" data-duration="1.2" data-track-index="30" data-volume="0.35"></audio>
+      <audio id="a-lan" src="assets/lanterna.m4a" data-start="70.02" data-duration="2" data-track-index="31" data-volume="2.4"></audio>
+      <audio id="a-v1" src="assets/check.m4a" data-start="71.42" data-duration="0.48" data-track-index="32" data-volume="0.45"></audio>
+      <audio id="a-v2" src="assets/check.m4a" data-start="72.24" data-duration="0.48" data-track-index="33" data-volume="0.45"></audio>
+      <audio id="a-v3" src="assets/check.m4a" data-start="73.06" data-duration="0.48" data-track-index="34" data-volume="0.45"></audio>
+      <audio id="a-wq4" src="assets/whoosh.m4a" data-start="74.7" data-duration="1.2" data-track-index="35" data-volume="0.35"></audio>
+      <audio id="a-ut" src="assets/ultrassom.m4a" data-start="75.56" data-duration="3" data-track-index="36" data-volume="0.6"></audio>
+      <audio id="a-wh3" src="assets/whoosh.m4a" data-start="80.05" data-duration="1.2" data-track-index="37" data-volume="0.55"></audio>
+      <audio id="a-hit2" src="assets/impacto.m4a" data-start="80.7" data-duration="3" data-track-index="38" data-volume="0.6"></audio>
     </div>
 
     <script>
@@ -844,18 +865,22 @@
       const scene = (fn, obj, at, dur, speed = 1) =>
         tl.fromTo(obj, { t: 0 }, { t: dur * speed, duration: dur, ease: "none", onUpdate: () => fn(obj.t) }, at);
 
-      // 1 · Logo
+      // 1 · Logo + soluções (sincronizadas com a fala da abertura)
       tl.fromTo("#intro-grid", { opacity: 0.4 }, { opacity: 1, duration: 1.2, ease: "power2.out" }, 0);
       tl.fromTo("#intro-logo", { opacity: 0.9, scale: 0.92, filter: "blur(2px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 1.1, ease: "power3.out" }, 0);
-      tl.to("#intro-logo", { scale: 1.05, duration: 4.2, ease: "none" }, 1.1);
-      tl.fromTo("#intro-line", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power3.inOut" }, 2.0);
-      tl.fromTo("#intro-tag span", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.42, ease: "power2.out" }, 2.4);
-      wipe("#wipe1", 5.2);
+      tl.to("#intro-logo", { scale: 1.05, duration: 8.5, ease: "none" }, 1.1);
+      tl.fromTo("#intro-kicker", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.3);
+      tl.fromTo("#intro-line", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power3.inOut" }, 0.8);
+      [["#sol-1", 1.84], ["#sol-2", 2.96], ["#sol-3", 3.9], ["#sol-4", 4.88], ["#sol-5", 5.82]].forEach(([id, at]) =>
+        tl.fromTo(id, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, at - 0.1));
+      [["#sub-1", 7.5], ["#sub-2", 8.14], ["#sub-3", 9.02]].forEach(([id, at]) =>
+        tl.fromTo(id, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, at - 0.1));
+      wipe("#wipe1", 9.75);
 
       // 2 · Serviços — cada cartão entra quando a locução o anuncia
-      head("#serv-kicker", "#serv-title", 5.85);
-      tl.to("#serv-bg", { scale: 1.12, duration: 23, ease: "none" }, 5.75);
-      const cards = [["#card1", 8.39], ["#card2", 14.15], ["#card3", 20.15], ["#card4", 26.0]];
+      head("#serv-kicker", "#serv-title", 10.4);
+      tl.to("#serv-bg", { scale: 1.12, duration: 23, ease: "none" }, 10.3);
+      const cards = [["#card1", 12.94], ["#card2", 18.7], ["#card3", 24.7], ["#card4", 30.55]];
       cards.forEach(([id, at], i) => {
         tl.fromTo(id, { opacity: 0, x: 160 }, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }, at);
         tl.fromTo(`${id} .bar`, { scaleY: 0 }, { scaleY: 1, duration: 0.8, ease: "power3.inOut" }, at + 0.2);
@@ -866,17 +891,17 @@
         if (i > 0) tl.to(cards[i - 1][0], { opacity: 0, x: -160, duration: 0.55, ease: "power3.in" }, at - 0.45);
         tl.to(`${id} svg`, { y: -8, duration: 1.6, yoyo: true, repeat: 1, ease: "sine.inOut" }, at + 1.4);
       });
-      tl.to("#card3", { borderColor: "rgba(74,130,196,.85)", duration: 0.6 }, 47.95);
-      wipe("#wipe2", 48.05);
+      tl.to("#card3", { borderColor: "rgba(74,130,196,.85)", duration: 0.6 }, 52.5);
+      wipe("#wipe2", 52.6);
 
       // 3 · Abertura dos ensaios
-      head("#end-kicker", "#end-title", 48.69);
-      tl.fromTo("#end-list .end-row", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.45, stagger: 0.6, ease: "power3.out" }, 49.39);
-      tl.to("#end-list", { y: -10, duration: 4.6, ease: "none" }, 49.39);
-      wipe("#wq1", 53.65, 0.3);
+      head("#end-kicker", "#end-title", 53.24);
+      tl.fromTo("#end-list .end-row", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.45, stagger: 0.6, ease: "power3.out" }, 53.94);
+      tl.to("#end-list", { y: -10, duration: 4.6, ease: "none" }, 53.94);
+      wipe("#wq1", 58.2, 0.3);
 
       // 4 · Partículas magnéticas (sequência acelerada 1,56.21x para caber na locução)
-      const T4 = 53.95;
+      const T4 = 58.5;
       scene(window.__mtDraw, { t: 0 }, T4, 6.0, 1.1025);
       tl.fromTo("#mt-stage", { scale: 1 }, { scale: 1.06, duration: 6.0, ease: "none" }, T4);
       head("#mt-kicker", "#mt-title", T4 + 0.37);
@@ -887,10 +912,10 @@
       tl.to("#mt-sub", { opacity: 0, y: -14, duration: 0.3 }, T4 + 4.42);
       tl.to("#mt-leader", { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, T4 + 4.67);
       tl.fromTo("#mt-label", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, T4 + 4.79);
-      wipe("#wq2", 59.6, 0.3);
+      wipe("#wq2", 64.15, 0.3);
 
       // 5 · Líquido penetrante
-      const T5 = 59.9;
+      const T5 = 64.45;
       scene(window.__ptDraw, { t: 0 }, T5, 5.5, 0.8182);
       tl.fromTo("#pt-stage", { scale: 1 }, { scale: 1.06, duration: 5.5, ease: "none" }, T5);
       head("#pt-kicker", "#pt-title", T5 + 0.31);
@@ -903,53 +928,53 @@
       tl.fromTo("#pt-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, T5 + 0.86);
       tl.to("#pt-sub", { opacity: 0, y: -14, duration: 0.3 }, T5 + 3.91);
       tl.fromTo("#pt-label", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, T5 + 4.22);
-      wipe("#wq3", 64.97, 0.3);
+      wipe("#wq3", 69.52, 0.3);
 
       // 6 · Inspeção visual
-      const T6 = 65.34;
+      const T6 = 69.89;
       scene(window.__vtDraw, { t: 0 }, T6, 5.2, 0.8558);
       tl.fromTo("#vt-stage", { scale: 1.04 }, { scale: 1, duration: 5.2, ease: "none" }, T6);
       head("#vt-kicker", "#vt-title", T6 + 0.29);
       tl.fromTo("#vt-checks div", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, stagger: 0.82, ease: "power2.out" }, T6 + 1.52);
       tl.fromTo("#vt-checks i", { scale: 0 }, { scale: 1, duration: 0.35, stagger: 0.82, ease: "back.out(3)" }, T6 + 1.58);
-      wipe("#wq4", 70.15, 0.3);
+      wipe("#wq4", 74.7, 0.3);
 
       // 7 · Medição de espessura
-      const T7 = 70.5;
+      const T7 = 75.05;
       scene(window.__utDraw, { t: 0 }, T7, 5.6, 0.7768);
       tl.fromTo("#ut-stage", { scale: 1 }, { scale: 1.05, duration: 5.6, ease: "none" }, T7);
       head("#ut-kicker", "#ut-title", T7 + 0.32);
       tl.fromTo("#ut-gauge", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, T7 + 0.64);
-      wipe("#wipe3", 75.55);
+      wipe("#wipe3", 80.1);
 
-      wipe("#wq5", 30.7, 0.3);
+      wipe("#wq5", 35.25, 0.3);
 
       // 7c · Plataforma
       tl.set("#plat-wrap", { opacity: 0 }, 0);
-      tl.set("#plat-wrap", { opacity: 1 }, 31);
-      tl.set("#plat-wrap", { opacity: 0 }, 49.7);
-      head("#plat-kicker", "#plat-title", 31.1);
-      tl.to("#plat-bg", { scale: 1.12, duration: 17.6, ease: "none" }, 31);
-      tl.fromTo("#plat-frame", { opacity: 0, y: 80, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power3.out" }, 31.2);
-      tl.fromTo("#pv-a", { scale: 1 }, { scale: 1.08, duration: 6.4, ease: "none" }, 31);
-      tl.fromTo("#pv-b", { scale: 1.02, transformOrigin: "85% 0%" }, { scale: 1.22, duration: 5.7, ease: "none" }, 37.4);
-      tl.fromTo("#pv-c", { scale: 1 }, { scale: 1.06, duration: 5.5, ease: "none" }, 43.1);
-      [["#cap-a", 31.55, 37.2], ["#cap-b", 37.5, 42.9], ["#cap-c", 43.2, null]].forEach(([id, a, b]) => {
+      tl.set("#plat-wrap", { opacity: 1 }, 35.55);
+      tl.set("#plat-wrap", { opacity: 0 }, 53.15);
+      head("#plat-kicker", "#plat-title", 35.65);
+      tl.to("#plat-bg", { scale: 1.12, duration: 17.6, ease: "none" }, 35.55);
+      tl.fromTo("#plat-frame", { opacity: 0, y: 80, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power3.out" }, 35.75);
+      tl.fromTo("#pv-a", { scale: 1 }, { scale: 1.08, duration: 6.4, ease: "none" }, 35.55);
+      tl.fromTo("#pv-b", { scale: 1.02, transformOrigin: "85% 0%" }, { scale: 1.22, duration: 5.7, ease: "none" }, 41.95);
+      tl.fromTo("#pv-c", { scale: 1 }, { scale: 1.06, duration: 5.5, ease: "none" }, 47.65);
+      [["#cap-a", 36.1, 41.75], ["#cap-b", 42.05, 47.45], ["#cap-c", 47.75, null]].forEach(([id, a, b]) => {
         tl.fromTo(id, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, a);
         if (b) tl.to(id, { opacity: 0, y: -14, duration: 0.3 }, b);
       });
       // destaque: contadores (A) e coluna do semáforo (B)
-      tl.set("#plat-hl", { left: 160, top: 118, width: 772, height: 56 }, 31);
-      tl.fromTo("#plat-hl", { opacity: 0 }, { opacity: 1, duration: 0.3, yoyo: true, repeat: 3, repeatDelay: 0.25 }, 32.6);
-      tl.set("#plat-hl", { left: 846, top: 92, width: 90, height: 346, opacity: 0 }, 37.4);
-      tl.fromTo("#plat-hl", { opacity: 0 }, { opacity: 1, duration: 0.3, yoyo: true, repeat: 3, repeatDelay: 0.25 }, 40.2);
+      tl.set("#plat-hl", { left: 160, top: 118, width: 772, height: 56 }, 35.55);
+      tl.fromTo("#plat-hl", { opacity: 0 }, { opacity: 1, duration: 0.3, yoyo: true, repeat: 3, repeatDelay: 0.25 }, 37.15);
+      tl.set("#plat-hl", { left: 846, top: 92, width: 90, height: 346, opacity: 0 }, 41.95);
+      tl.fromTo("#plat-hl", { opacity: 0 }, { opacity: 1, duration: 0.3, yoyo: true, repeat: 3, repeatDelay: 0.25 }, 44.75);
 
       // 8 · Encerramento
-      const T8 = 76.1;
+      const T8 = 80.65;
       tl.fromTo("#out-logo", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.9, ease: "power3.out" }, T8 + 0.05);
       tl.fromTo("#out-chips .chip", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.1, ease: "power2.out" }, T8 + 0.6);
-      tl.fromTo("#out-cta", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 77.65);
-      tl.to("#out-cta", { scale: 1.05, duration: 0.5, yoyo: true, repeat: 3, ease: "sine.inOut" }, 78.5);
+      tl.fromTo("#out-cta", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 89.5);
+      tl.to("#out-cta", { scale: 1.05, duration: 0.5, yoyo: true, repeat: 3, ease: "sine.inOut" }, 90.4);
 
       // bonecos: boca e cabeça seguem o volume de cada voz (envelope a 48.82 fps)
       const ENV = {"a":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.97,0.93,0.66,0.36,0.47,0.72,0.81,0.88,1.0,0.95,1.0,0.99,0.77,0.86,0.95,0.98,1.0,0.95,0.81,0.89,0.98,0.95,0.92,0.93,0.99,0.96,0.93,0.85,0.85,0.9,0.87,0.79,0.65,0.53,0.46,0.25,0.14,0.08,0.04,0.02,0.01,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"b":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]};
@@ -973,14 +998,14 @@
             h.el.style.filter = `brightness(${(0.82 + 0.18 * act).toFixed(3)})`;
           }
         };
-        tl.fromTo(st, { t: 0 }, { t: 81.25, duration: 81.25, ease: "none", onUpdate: draw }, 0);
+        tl.fromTo(st, { t: 0 }, { t: 93, duration: 93, ease: "none", onUpdate: draw }, 0);
         draw();
         // revezamento: só aparece quem está falando
         // revezamento: só aparece quem está falando (cenas com lip-sync ou boneco animado)
-        const slots = ["a", "b", "r1", "r2", "r3", "r4", "r5", "r6", "g1", "g2", "g3", "g4", "g5", "g6", "p1", "p2", "p3", "p4"];
-        slots.forEach((k) => tl.set("#slot-" + k, { y: k === "r1" ? 0 : 420, opacity: k === "r1" ? 1 : 0 }, 0));
-        const swaps = [[5.85, "g1"], [8.15, "r2"], [14.05, "g2"], [19.9, "r3"], [26.0, "p1"], [31.0, "p2"], [37.4, "p3"], [43.1, "p4"], [48.5, "g3"], [53.95, "r4"], [60.05, "g4"], [65.3, "r5"], [70.5, "g5"], [75.85, null], [76.05, "r6"], [77.65, "g6"]];
-        let cur = "r1";
+        const slots = ["a", "b", "n1", "r2", "r3", "r4", "r5", "g1", "g2", "g3", "g4", "g5", "p1", "p2", "p3", "p4"];
+        slots.forEach((k) => tl.set("#slot-" + k, { y: k === "n1" ? 0 : 420, opacity: k === "n1" ? 1 : 0 }, 0));
+        const swaps = [[10.4, "g1"], [12.7, "r2"], [18.6, "g2"], [24.45, "r3"], [30.55, "p1"], [35.55, "p2"], [41.95, "p3"], [47.65, "p4"], [53.05, "g3"], [58.5, "r4"], [64.6, "g4"], [69.85, "r5"], [75.05, "g5"], [80.4, null]];
+        let cur = "n1";
         swaps.forEach(([at, who]) => {
           if (cur) tl.to("#slot-" + cur, { y: 420, opacity: 0, duration: 0.28, ease: "power2.in" }, at - 0.3);
           if (who) tl.fromTo("#slot-" + who, { y: 420, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(1.6)", immediateRender: false }, at - 0.02);
@@ -989,8 +1014,22 @@
       })();
 
       // logo reaparece com um leve "pop" depois de cada transição
-      [6.05, 49.21, 54.07, 60.02, 65.47, 70.63, 31.15].forEach((at) =>
+      [10.6, 53.76, 58.62, 64.57, 70.02, 75.18, 35.7].forEach((at) =>
         tl.fromTo("#logo-badge", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2)", immediateRender: false }, at));
+
+      tl.to("#out-logo", { scale: 1.05, duration: 7.8, ease: "sine.inOut" }, 81.6);
+      tl.to("#out-chips .chip", { y: -6, duration: 0.6, yoyo: true, repeat: 1, stagger: 0.15, ease: "sine.inOut" }, 84.8);
+      // final: os dois juntos, em destaque quem está falando
+      tl.set(["#end-r", "#end-g"], { y: 420, opacity: 0 }, 0);
+      tl.to("#end-r", { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }, 80.6);
+      tl.to("#end-g", { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }, 80.8);
+      tl.set("#idle-r", { opacity: 0 }, 0);
+      tl.set("#idle-r", { opacity: 1 }, 90.75);
+      tl.set("#idle-g", { opacity: 1 }, 0);
+      tl.set("#idle-g", { opacity: 0 }, 89.47);
+      tl.set("#end-g-in", { filter: "brightness(0.78) saturate(0.85)", scale: 0.95 }, 80.6);
+      tl.to("#end-g-in", { filter: "brightness(1) saturate(1)", scale: 1, duration: 0.35 }, 89.35);
+      tl.to("#end-r-in", { filter: "brightness(0.78) saturate(0.85)", scale: 0.95, duration: 0.35 }, 89.35);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
