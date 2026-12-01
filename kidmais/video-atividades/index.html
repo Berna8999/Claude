@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --sky-top: #c9f1ff;
+        --sky-bottom: #7fd6f2;
+        --teal: #13a5c4;
+        --teal-dark: #0b7f99;
+        --yellow: #ffc61a;
+        --yellow-dark: #e8a300;
+        --deep: #0a4f61;
+        --pink: #ff7eb6;
+        --pink-dark: #e05596;
+        --purple: #9b6bff;
+        --purple-dark: #7448d9;
+        --font-display: "Fredoka", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--sky-bottom); }
+      #root {
+        position: relative; width: 100%; height: 100%;
+        font-family: var(--font-display);
+        background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
+        overflow: hidden;
+      }
+      .clip { position: absolute; inset: 0; }
+
+      /* Decor */
+      .cloud { position: absolute; background: #fff; border-radius: 999px; box-shadow: 0 18px 0 -6px rgba(10,90,110,.12); }
+      .cloud::before, .cloud::after { content: ""; position: absolute; background: #fff; border-radius: 50%; }
+      .cloud::before { width: 55%; height: 140%; left: 14%; top: -70%; }
+      .cloud::after { width: 40%; height: 110%; right: 14%; top: -45%; }
+      #c1 { width: 260px; height: 88px; left: -150px; top: 880px; }
+      #c2 { width: 240px; height: 80px; right: -130px; top: 1260px; }
+      #c3 { width: 280px; height: 92px; left: -110px; top: 1720px; }
+      #sun { position: absolute; right: 40px; top: 36px; width: 130px; height: 130px; }
+
+      /* Type */
+      .title { position: absolute; left: 0; right: 0; top: 300px; text-align: center; }
+      .big {
+        display: block; color: #fff; text-align: center; font-weight: 700; line-height: 1.04;
+        text-shadow: 0 10px 0 var(--teal-dark), 0 22px 30px rgba(10,90,110,.35);
+        -webkit-text-stroke: 4px var(--teal-dark); paint-order: stroke fill;
+      }
+      .pill {
+        display: inline-block; background: var(--yellow); color: var(--deep);
+        border-radius: 999px; padding: 4px 46px 14px; margin-top: 18px;
+        box-shadow: 0 12px 0 var(--yellow-dark), 0 26px 40px rgba(232,163,0,.45);
+        -webkit-text-stroke: 0; text-shadow: none;
+      }
+      .t110 { font-size: 110px; }
+
+      /* Footage frames */
+      .frame {
+        position: absolute; overflow: hidden; background: #fff;
+        border: 16px solid #fff; border-radius: 52px;
+        box-shadow: 0 22px 0 rgba(11,127,153,.55), 0 40px 70px rgba(10,79,97,.35);
+      }
+      .frame video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 38px; }
+      .main-frame { width: 780px; height: 1060px; left: 150px; top: 610px; z-index: 5; }
+      .frame { opacity: 0; }
+      .tag, .heart { z-index: 10; }
+
+      /* Word stickers */
+      .tag {
+        position: absolute; font-size: 60px; font-weight: 700; line-height: 1;
+        padding: 16px 44px 24px; border-radius: 999px; border: 7px solid #fff; white-space: nowrap;
+      }
+      .tag.y { background: var(--yellow); color: var(--deep); box-shadow: 0 10px 0 var(--yellow-dark), 0 22px 30px rgba(10,79,97,.3); }
+      .tag.p { background: var(--pink); color: var(--deep); box-shadow: 0 10px 0 var(--pink-dark), 0 22px 30px rgba(10,79,97,.3); }
+      .tag.v { background: var(--purple); color: #fff; box-shadow: 0 10px 0 var(--purple-dark), 0 22px 30px rgba(10,79,97,.3); }
+      .tag.t { background: var(--teal); color: #fff; box-shadow: 0 10px 0 var(--teal-dark), 0 22px 30px rgba(10,79,97,.3); }
+      .heart { position: absolute; width: 110px; height: 100px; }
+
+      /* Scene 1: hook */
+      #s1-title { top: 300px; }
+      #s1-a { font-size: 150px; }
+      #s1-b { font-size: 112px; margin-top: 6px; }
+      #s1-c { font-size: 140px; }
+      #s1-d { font-size: 120px; margin-top: 16px; }
+      #s1-frame { width: 560px; height: 740px; left: 260px; top: 980px; z-index: 5; }
+
+      /* Scene 5: grid */
+      #s5-title { top: 300px; }
+      #s5-t1 { font-size: 96px; }
+      .mini { width: 300px; height: 520px; top: 560px; z-index: 5; border-width: 12px; border-radius: 40px; }
+      .mini video { border-radius: 30px; }
+      #g1 { left: 75px; } #g2 { left: 390px; } #g3 { left: 705px; }
+      #s5-t2wrap { position: absolute; left: 0; right: 0; top: 1120px; text-align: center; }
+      #s5-t2 { font-size: 92px; margin-top: 0; }
+
+      /* Scene 6: CTA */
+      #s6-box { position: absolute; left: 0; right: 0; top: 380px; display: flex; flex-direction: column; align-items: center; }
+      #s6-logo { width: 540px; height: 540px; border-radius: 64px; box-shadow: 0 40px 80px rgba(10,90,110,.35); }
+      #s6-cta {
+        margin-top: 70px; display: flex; align-items: center; gap: 22px;
+        background: #0f7a3d; color: #fff; font-size: 44px; font-weight: 700;
+        padding: 26px 50px; border-radius: 999px;
+        box-shadow: 0 14px 0 #0a5a2c, 0 30px 50px rgba(10,90,44,.4);
+      }
+      #s6-cta svg { width: 64px; height: 64px; }
+      #s6-handle { margin-top: 44px; font-size: 42px; color: var(--deep); font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="32" data-width="1080" data-height="1920">
+
+      <!-- Decor -->
+      <div id="decor" class="clip" data-start="0" data-duration="32" data-track-index="0">
+        <div data-layout-allow-overflow class="cloud" id="c1"></div>
+        <div data-layout-allow-overflow class="cloud" id="c2"></div>
+        <div data-layout-allow-overflow class="cloud" id="c3"></div>
+        <svg data-layout-allow-overflow id="sun" viewBox="0 0 100 100">
+          <g id="sun-rays" stroke="#ffc61a" stroke-width="7" stroke-linecap="round">
+            <line x1="50" y1="4" x2="50" y2="16"/><line x1="50" y1="84" x2="50" y2="96"/>
+            <line x1="4" y1="50" x2="16" y2="50"/><line x1="84" y1="50" x2="96" y2="50"/>
+            <line x1="17" y1="17" x2="25" y2="25"/><line x1="75" y1="75" x2="83" y2="83"/>
+            <line x1="17" y1="83" x2="25" y2="75"/><line x1="75" y1="25" x2="83" y2="17"/>
+          </g>
+          <circle cx="50" cy="50" r="24" fill="#ffc61a" stroke="#e8a300" stroke-width="3"/>
+        </svg>
+      </div>
+
+      <!-- Scene 1: gancho -->
+      <div id="s1" class="clip" data-start="0" data-duration="4.6" data-track-index="1">
+        <div class="title" id="s1-title">
+          <div id="s1-a" class="big">Olha só</div>
+          <div id="s1-b" class="big">o que rolou</div>
+          <div id="s1-c" class="big"><span class="pill">hoje</span></div>
+          <div id="s1-d" class="big">no Kid+!</div>
+        </div>
+      </div>
+
+      <!-- Scene 2: maos na textura -->
+      <div id="s2" class="clip" data-start="4.6" data-duration="5.8" data-track-index="1">
+        <div class="title">
+          <div id="s2-a" class="big t110">Mãozinhas</div>
+          <div id="s2-b" class="big t110"><span class="pill">na textura</span></div>
+        </div>
+        <div class="tag y" id="s2-k1" style="left:90px;top:740px">aperta</div>
+        <div class="tag p" id="s2-k2" style="right:90px;top:930px">espalha</div>
+        <div class="tag v" id="s2-k3" style="left:110px;top:1120px">descobre!</div>
+      </div>
+
+      <!-- Scene 3: cada um no seu tempo -->
+      <div id="s3" class="clip" data-start="10.4" data-duration="5.2" data-track-index="1">
+        <div class="title">
+          <div id="s3-a" class="big t110">Cada um</div>
+          <div id="s3-b" class="big t110"><span class="pill">no seu tempo</span></div>
+        </div>
+        <div class="tag t" id="s3-k1" style="left:0;right:0;margin:0 auto;width:max-content;top:1120px">do seu jeitinho</div>
+      </div>
+
+      <!-- Scene 4: brincar e aprender -->
+      <div id="s4" class="clip" data-start="15.6" data-duration="6" data-track-index="1">
+        <div class="title">
+          <div id="s4-a" class="big t110">Brincar é</div>
+          <div id="s4-b" class="big t110"><span class="pill">aprender</span></div>
+        </div>
+        <div class="tag p" id="s4-k1" style="right:90px;top:1120px">com os amigos</div>
+        <svg class="heart" id="s4-h1" style="left:80px;top:1000px" viewBox="0 0 100 90"><path d="M50 86 C10 58 0 36 8 20 C18 0 42 2 50 20 C58 2 82 0 92 20 C100 36 90 58 50 86Z" fill="#ff7eb6" stroke="#fff" stroke-width="6"/></svg>
+        <svg class="heart" id="s4-h2" style="left:100px;top:1130px;width:80px;height:72px" viewBox="0 0 100 90"><path d="M50 86 C10 58 0 36 8 20 C18 0 42 2 50 20 C58 2 82 0 92 20 C100 36 90 58 50 86Z" fill="#ffc61a" stroke="#fff" stroke-width="6"/></svg>
+      </div>
+
+      <!-- Scene 5: slogan -->
+      <div id="s5" class="clip" data-start="21.6" data-duration="4.4" data-track-index="1">
+        <div class="title" id="s5-title"><div id="s5-t1" class="big">Seu filho feliz.</div></div>
+        <div id="s5-t2wrap"><div id="s5-t2" class="big"><span class="pill">Você tranquila.</span></div></div>
+      </div>
+
+      <!-- Scene 6: logo + WhatsApp -->
+      <div id="s6" class="clip" data-start="26" data-duration="6" data-track-index="1">
+        <div id="s6-box">
+          <img id="s6-logo" src="assets/logo.png" alt="Kid+ Hotel Infantil" />
+          <div id="s6-cta">
+            <svg viewBox="0 0 100 100"><path d="M50 8 C27 8 8 26 8 49 C8 57 10 64 14 71 L9 92 L31 86 C37 89 43 91 50 91 C73 91 92 72 92 49 C92 26 73 8 50 8Z" fill="none" stroke="#fff" stroke-width="7"/><path d="M36 30 C33 30 30 34 31 40 C33 50 44 63 56 68 C62 70 66 68 68 64 L69 60 L59 54 L54 59 C47 56 42 51 39 44 L44 40 L39 30Z" fill="#fff"/></svg>
+            Chama a gente no WhatsApp
+          </div>
+          <div id="s6-handle">@hotelzinhoespacokidmais</div>
+        </div>
+      </div>
+
+      <!-- Footage frames (untimed wrappers, timed videos) -->
+        <div class="frame" id="s1-frame">
+          <video id="v-hook" class="clip" src="assets/clips/hook.mp4" data-start="0" data-duration="4.6" data-media-start="0" muted playsinline data-track-index="4"></video>
+        </div>
+        <div class="frame main-frame" id="s2-frame">
+          <video id="v-maos" class="clip" src="assets/clips/maos.mp4" data-start="4.6" data-duration="5.8" data-media-start="0" muted playsinline data-track-index="4"></video>
+        </div>
+        <div class="frame main-frame" id="s3-frame">
+          <video id="v-pequenos" class="clip" src="assets/clips/pequenos.mp4" data-start="10.4" data-duration="5.2" data-media-start="0" muted playsinline data-track-index="4"></video>
+        </div>
+        <div class="frame main-frame" id="s4-frame">
+          <video id="v-amigos" class="clip" src="assets/clips/amigos.mp4" data-start="15.6" data-duration="6" data-media-start="0" muted playsinline data-track-index="4"></video>
+        </div>
+        <div class="frame mini" id="g1"><video id="v-g1" class="clip" src="assets/clips/grid1.mp4" data-start="21.6" data-duration="4.4" data-media-start="0" muted playsinline data-track-index="4"></video></div>
+        <div class="frame mini" id="g2"><video id="v-g2" class="clip" src="assets/clips/grid2.mp4" data-start="21.6" data-duration="4.4" data-media-start="0" muted playsinline data-track-index="5"></video></div>
+        <div class="frame mini" id="g3"><video id="v-g3" class="clip" src="assets/clips/grid3.mp4" data-start="21.6" data-duration="4.4" data-media-start="0" muted playsinline data-track-index="6"></video></div>
+
+      <!-- Audio -->
+      <audio id="music" src="assets/music.wav" data-start="0" data-duration="32" data-volume="0.18" data-fade-in="0.5" data-fade-out="1.5" data-track-index="2"></audio>
+      <audio id="vo1" src="assets/vo-atividades.mp3" data-start="0.4" data-media-start="0.0" data-duration="2.6" data-volume="1.2" data-fade-out="0.05" data-track-index="3"></audio>
+      <audio id="vo2" src="assets/vo-atividades.mp3" data-start="5.0" data-media-start="3.03" data-duration="4.15" data-volume="1.2" data-fade-out="0.05" data-track-index="3"></audio>
+      <audio id="vo3" src="assets/vo-atividades.mp3" data-start="10.8" data-media-start="7.6" data-duration="3.2" data-volume="1.2" data-fade-out="0.05" data-track-index="3"></audio>
+      <audio id="vo4" src="assets/vo-atividades.mp3" data-start="16.0" data-media-start="11.15" data-duration="4.5" data-volume="1.2" data-fade-out="0.05" data-track-index="3"></audio>
+      <audio id="vo5" src="assets/vo-atividades.mp3" data-start="22.0" data-media-start="15.92" data-duration="2.85" data-volume="1.2" data-fade-out="0.05" data-track-index="3"></audio>
+      <audio id="vo6" src="assets/vo-atividades.mp3" data-start="26.4" data-media-start="19.03" data-duration="3.25" data-volume="1.2" data-fade-out="0.05" data-track-index="3"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const slam = (sel, t, from) => tl.fromTo(sel, Object.assign({ scale: 1.8, opacity: 0 }, from || {}), { scale: 1, opacity: 1, rotation: 0, duration: 0.38, ease: "back.out(2.2)" }, t);
+      const rise = (sel, t) => tl.fromTo(sel, { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, t);
+      const sticker = (sel, t, rot) => tl.fromTo(sel, { scale: 0, rotation: rot * 3 }, { scale: 1, rotation: rot, duration: 0.42, ease: "back.out(2.6)" }, t);
+      const frameIn = (sel, t, rot, fromY) => tl.fromTo(sel, { y: fromY || 1100, rotation: rot * 4, opacity: 0 }, { y: 0, rotation: rot, opacity: 1, duration: 0.7, ease: "back.out(1.3)" }, t);
+      const drift = (sel, t, d) => tl.fromTo(sel, { scale: 1.0 }, { scale: 1.08, duration: d, ease: "none" }, t);
+      const out = (sel, t) => tl.to(sel, { opacity: 0, duration: 0.3, ease: "power2.in" }, t);
+
+      // Decor
+      tl.fromTo("#c1", { x: 0 }, { x: 70, duration: 32, ease: "none" }, 0);
+      tl.fromTo("#c2", { x: 0 }, { x: -70, duration: 32, ease: "none" }, 0);
+      tl.fromTo("#c3", { x: 0 }, { x: 90, duration: 32, ease: "none" }, 0);
+      tl.fromTo("#sun-rays", { rotation: 0, transformOrigin: "50% 50%" }, { rotation: 180, duration: 32, ease: "none" }, 0);
+      tl.fromTo("#sun", { scale: 1 }, { scale: 1.08, duration: 1, ease: "sine.inOut", yoyo: true, repeat: 31 }, 0);
+
+      // Scene 1 (0 - 4.6): word by word
+      tl.fromTo("#s1-a", { scale: 1, rotation: -4 }, { scale: 1.1, rotation: 3, duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0.3);
+      rise("#s1-b", 0.95);
+      slam("#s1-c", 1.5, { rotation: 6 });
+      slam("#s1-d", 2.05);
+      frameIn("#s1-frame", 2.7, -3);
+      drift("#v-hook", 0, 4.6);
+      tl.to("#s1-c", { scale: 1.08, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 3 }, 2.6);
+      out("#s1", 4.3);
+      tl.to("#s1-frame", { opacity: 0, scale: 0.94, duration: 0.3, ease: "power2.in" }, 4.3);
+
+      // Scene 2 (4.6 - 10.4)
+      slam("#s2-a", 4.75, { rotation: -5 });
+      slam("#s2-b", 5.2, { rotation: 5 });
+      frameIn("#s2-frame", 4.7, -2);
+      drift("#v-maos", 4.6, 5.8);
+      sticker("#s2-k1", 6.6, -7);
+      sticker("#s2-k2", 7.15, 6);
+      sticker("#s2-k3", 7.75, -4);
+      out("#s2", 10.1);
+      tl.to("#s2-frame", { opacity: 0, scale: 0.94, duration: 0.3, ease: "power2.in" }, 10.1);
+
+      // Scene 3 (10.4 - 15.6)
+      rise("#s3-a", 10.5);
+      slam("#s3-b", 10.95, { rotation: -5 });
+      frameIn("#s3-frame", 10.45, 2.5);
+      drift("#v-pequenos", 10.4, 5.2);
+      sticker("#s3-k1", 12.9, -3);
+      out("#s3", 15.3);
+      tl.to("#s3-frame", { opacity: 0, scale: 0.94, duration: 0.3, ease: "power2.in" }, 15.3);
+
+      // Scene 4 (15.6 - 21.6)
+      rise("#s4-a", 15.7);
+      slam("#s4-b", 16.6, { rotation: 6 });
+      frameIn("#s4-frame", 15.65, -2.5);
+      drift("#v-amigos", 15.6, 6);
+      sticker("#s4-k1", 18.3, 4);
+      tl.fromTo("#s4-h1", { scale: 0, y: 40 }, { scale: 1, y: -30, duration: 1.2, ease: "power2.out" }, 18.5);
+      tl.fromTo("#s4-h2", { scale: 0, y: 40 }, { scale: 1, y: -50, duration: 1.2, ease: "power2.out" }, 18.75);
+      out("#s4", 21.3);
+      tl.to("#s4-frame", { opacity: 0, scale: 0.94, duration: 0.3, ease: "power2.in" }, 21.3);
+
+      // Scene 5 (21.6 - 26)
+      slam("#s5-t1", 21.95, { rotation: -4 });
+      frameIn("#g1", 21.65, -4, 1400);
+      frameIn("#g2", 21.8, 0, 1400);
+      frameIn("#g3", 21.95, 4, 1400);
+      slam("#s5-t2", 23.4, { rotation: 5 });
+      tl.to("#s5-t2", { scale: 1.06, duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: 3 }, 23.9);
+      out("#s5", 25.7);
+      tl.to("#g1, #g2, #g3", { opacity: 0, scale: 0.94, duration: 0.3, ease: "power2.in" }, 25.7);
+
+      // Scene 6 (26 - 32)
+      tl.fromTo("#s6-logo", { scale: 0, rotation: 8 }, { scale: 1, rotation: 0, duration: 0.8, ease: "back.out(1.7)" }, 26.05);
+      tl.fromTo("#s6-cta", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.8)" }, 28.1);
+      tl.to("#s6-cta", { scale: 1.05, duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: 5 }, 28.8);
+      tl.fromTo("#s6-handle", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 28.9);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

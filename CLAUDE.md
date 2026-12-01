@@ -25,6 +25,7 @@ Elementos já usados no vídeo: céu com nuvens, sol, cards turquesa com ícones
    - Post 1, Apresentação: logo grande, "Olá, somos o Kid+". O cliente gostou deste.
    - Post 2, "4 motivos pro seu filho amar ficar aqui": fundo turquesa, layout editorial, números 01–04 com contorno amarelo, avião de papel e gizes.
    - Post 3, "Ticket de reserva": fundo amarelo com raios, ingresso com Hóspede, Bagagem, Incluso, carimbo rosa "CHECK IN" e botão "Reserve pelo WhatsApp".
+3. Vídeo "Atividades – textura" (`kidmais/video-atividades/`): Reels 1080x1920, 32s, com vídeos reais das crianças na brincadeira sensorial em molduras brancas, títulos cinéticos e adesivos de palavras ("aperta", "espalha", "descobre!"). Locução Vitoria eleven_v4. Final: `kidmais/video-atividades/kidmais-atividades.mp4`.
 
 ## Como produzimos
 - Posts: HTML + CSS renderizado em PNG com Playwright (viewport 1080x1350), uma seção por post.
