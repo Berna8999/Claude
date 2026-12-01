@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --sky-top: #c9f1ff; --sky-bottom: #7fd6f2;
+        --teal: #13a5c4; --teal-dark: #0b7f99;
+        --yellow: #ffc61a; --yellow-dark: #e8a300;
+        --deep: #0a4f61;
+        --pink: #ff7eb6; --pink-dark: #e05596;
+        --purple: #9b6bff; --purple-dark: #7448d9;
+        --font-display: "Fredoka", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--sky-bottom); }
+      #root {
+        position: relative; width: 100%; height: 100%; font-family: var(--font-display);
+        background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%); overflow: hidden;
+      }
+      .clip { position: absolute; inset: 0; }
+
+      /* Decor */
+      #decor { z-index: 1; }
+      .cloud { position: absolute; background: #fff; border-radius: 999px; box-shadow: 0 18px 0 -6px rgba(10,90,110,.12); }
+      .cloud::before, .cloud::after { content: ""; position: absolute; background: #fff; border-radius: 50%; }
+      .cloud::before { width: 55%; height: 140%; left: 14%; top: -70%; }
+      .cloud::after { width: 40%; height: 110%; right: 14%; top: -45%; }
+      #c1 { width: 260px; height: 88px; left: -150px; top: 1500px; }
+      #c2 { width: 240px; height: 80px; right: -120px; top: 1640px; }
+      #c3 { width: 200px; height: 70px; left: -90px; top: 200px; }
+      #sun { position: absolute; right: 40px; top: 36px; width: 130px; height: 130px; }
+
+      /* Type */
+      .scene { z-index: 3; }
+      .title { position: absolute; left: 0; right: 0; top: 300px; text-align: center; }
+      .big {
+        display: block; color: #fff; text-align: center; font-weight: 700; line-height: 1.04;
+        text-shadow: 0 10px 0 var(--teal-dark), 0 22px 30px rgba(10,90,110,.35);
+        -webkit-text-stroke: 4px var(--teal-dark); paint-order: stroke fill;
+      }
+      .pill {
+        display: inline-block; background: var(--yellow); color: var(--deep);
+        border-radius: 999px; padding: 4px 46px 14px; margin-top: 16px;
+        box-shadow: 0 12px 0 var(--yellow-dark), 0 26px 40px rgba(232,163,0,.45);
+        -webkit-text-stroke: 0; text-shadow: none;
+      }
+      .pill.pk { background: var(--pink); box-shadow: 0 12px 0 var(--pink-dark), 0 26px 40px rgba(224,85,150,.4); }
+      .pill.pu { background: var(--purple); color: #fff; box-shadow: 0 12px 0 var(--purple-dark), 0 26px 40px rgba(116,72,217,.4); }
+      .fade-top {
+        position: absolute; left: 0; right: 0; top: 0; height: 900px;
+        background: linear-gradient(180deg, rgba(201,241,255,.96) 0%, rgba(201,241,255,.82) 48%, rgba(201,241,255,0) 100%);
+      }
+
+      /* Full-bleed footage */
+      .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 2; }
+
+      /* Scene 1: mesa */
+      #s1-a { font-size: 104px; }
+      #s1-b { font-size: 150px; }
+      #s1-c { font-size: 104px; margin-top: 10px; }
+      #s1-table { position: absolute; left: 290px; top: 900px; width: 500px; height: 340px; }
+
+      /* Scene 2 */
+      #s2-a { font-size: 112px; }
+      #s2-b { font-size: 156px; }
+
+      /* Scene 3: passos */
+      #steps { position: absolute; left: 0; right: 0; top: 300px; display: flex; justify-content: center; align-items: center; gap: 0; }
+      .dot {
+        width: 128px; height: 128px; border-radius: 50%; background: #fff; color: var(--teal-dark);
+        border: 8px solid var(--teal-dark); font-size: 72px; font-weight: 700;
+        display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 0 var(--teal-dark);
+      }
+      .dot.on { background: var(--yellow); color: var(--deep); border-color: #fff; box-shadow: 0 10px 0 var(--yellow-dark); }
+      .line { width: 120px; height: 14px; background: #fff; border-radius: 7px; box-shadow: 0 6px 0 var(--teal-dark); }
+      .word { position: absolute; left: 0; right: 0; top: 500px; text-align: center; font-size: 120px; }
+
+      /* Scene 4: split */
+      .half { position: absolute; left: 0; width: 1080px; height: 952px; object-fit: cover; z-index: 2; }
+      #v-menina { top: 0; }
+      #v-menino { top: 968px; }
+      #s4-bar { position: absolute; left: 0; right: 0; top: 944px; height: 32px; background: #fff; }
+      #s4-head { position: absolute; left: 0; right: 0; top: 300px; text-align: center; }
+      #s4-head .pill { font-size: 66px; margin: 0; padding: 10px 44px 18px; }
+      #chips { position: absolute; left: 0; right: 0; top: 905px; display: flex; justify-content: center; gap: 20px; }
+      .chip {
+        font-size: 52px; font-weight: 700; line-height: 1; padding: 16px 34px 22px; border-radius: 999px;
+        border: 7px solid #fff; white-space: nowrap;
+      }
+      .chip.p { background: var(--pink); color: var(--deep); box-shadow: 0 10px 0 var(--pink-dark); }
+      .chip.v { background: var(--purple); color: #fff; box-shadow: 0 10px 0 var(--purple-dark); }
+      .chip.t { background: var(--teal); color: #fff; box-shadow: 0 10px 0 var(--teal-dark); }
+
+      /* Scene 5: circle */
+      #s5-a { font-size: 100px; }
+      #s5-b { font-size: 110px; }
+      #circle { position: absolute; left: 160px; top: 620px; width: 760px; height: 760px; border-radius: 50%; overflow: hidden;
+        border: 18px solid #fff; box-shadow: 0 20px 0 rgba(11,127,153,.55), 0 40px 70px rgba(10,79,97,.35); z-index: 2; opacity: 0; }
+      #circle video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+      #ring { position: absolute; left: 110px; top: 570px; width: 860px; height: 860px; }
+
+      /* Scene 6: CTA */
+      #s6-t1 { font-size: 104px; }
+      #s6-t2 { font-size: 110px; }
+      #s6-box { position: absolute; left: 0; right: 0; top: 610px; display: flex; flex-direction: column; align-items: center; }
+      #s6-logo { width: 360px; height: 360px; border-radius: 52px; box-shadow: 0 30px 60px rgba(10,90,110,.35); }
+      #s6-cta {
+        margin-top: 48px; display: flex; align-items: center; gap: 22px;
+        background: #0f7a3d; color: #fff; font-size: 46px; font-weight: 700;
+        padding: 24px 52px; border-radius: 999px; box-shadow: 0 14px 0 #0a5a2c, 0 30px 50px rgba(10,90,44,.4);
+      }
+      #s6-cta svg { width: 64px; height: 64px; }
+      #s6-handle { margin-top: 34px; font-size: 40px; color: var(--deep); font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="26.5" data-width="1080" data-height="1920">
+
+      <!-- Decor -->
+      <div id="decor" class="clip" data-start="0" data-duration="26.5" data-track-index="0">
+        <div data-layout-allow-overflow class="cloud" id="c1"></div>
+        <div data-layout-allow-overflow class="cloud" id="c2"></div>
+        <div data-layout-allow-overflow class="cloud" id="c3"></div>
+        <svg data-layout-allow-overflow id="sun" viewBox="0 0 100 100">
+          <g id="sun-rays" stroke="#ffc61a" stroke-width="7" stroke-linecap="round">
+            <line x1="50" y1="4" x2="50" y2="16"/><line x1="50" y1="84" x2="50" y2="96"/>
+            <line x1="4" y1="50" x2="16" y2="50"/><line x1="84" y1="50" x2="96" y2="50"/>
+            <line x1="17" y1="17" x2="25" y2="25"/><line x1="75" y1="75" x2="83" y2="83"/>
+            <line x1="17" y1="83" x2="25" y2="75"/><line x1="75" y1="25" x2="83" y2="17"/>
+          </g>
+          <circle cx="50" cy="50" r="24" fill="#ffc61a" stroke="#e8a300" stroke-width="3"/>
+        </svg>
+      </div>
+
+      <!-- Footage (timed videos at the stage level) -->
+      <video id="v-visao" class="clip full" src="assets/clips/visao.mp4" data-start="3.6" data-duration="3" data-media-start="0.4" muted playsinline data-track-index="4"></video>
+      <video id="v-entra" class="clip full" src="assets/clips/entra.mp4" data-start="6.6" data-duration="1.5" data-media-start="0.3" muted playsinline data-track-index="4"></video>
+      <video id="v-atravessa" class="clip full" src="assets/clips/atravessa.mp4" data-start="8.1" data-duration="1.1" data-media-start="0.6" muted playsinline data-track-index="4"></video>
+      <video id="v-sai" class="clip full" src="assets/clips/sai.mp4" data-start="9.2" data-duration="2.8" data-media-start="0.6" muted playsinline data-track-index="4"></video>
+      <video id="v-menina" class="clip half" src="assets/clips/menina.mp4" data-start="12" data-duration="5" data-media-start="0" muted playsinline data-track-index="4"></video>
+      <video id="v-menino" class="clip half" src="assets/clips/menino.mp4" data-start="12" data-duration="5" data-media-start="0" muted playsinline data-track-index="5"></video>
+      <div id="circle"><video id="v-mesa" class="clip" src="assets/clips/mesa.mp4" data-start="17" data-duration="3.6" data-media-start="1" muted playsinline data-track-index="4"></video></div>
+
+      <!-- Scene 1: no que uma mesa se transforma? -->
+      <div id="s1" class="clip scene" data-start="0" data-duration="3.6" data-track-index="1">
+        <div class="title">
+          <div id="s1-a" class="big">No que uma</div>
+          <div id="s1-b" class="big"><span class="pill">mesa</span></div>
+          <div id="s1-c" class="big">se transforma?</div>
+        </div>
+        <svg id="s1-table" viewBox="0 0 500 340">
+          <rect x="20" y="40" width="460" height="44" rx="14" fill="#c9d3d8" stroke="#0a4f61" stroke-width="8"/>
+          <rect x="60" y="84" width="34" height="230" rx="10" fill="#c9d3d8" stroke="#0a4f61" stroke-width="8"/>
+          <rect x="406" y="84" width="34" height="230" rx="10" fill="#c9d3d8" stroke="#0a4f61" stroke-width="8"/>
+          <g id="cloth">
+            <path d="M24 70 L476 70 L470 300 Q430 330 400 300 Q360 270 330 304 Q290 336 250 300 Q210 268 170 304 Q130 336 100 300 Q66 270 30 300 Z" fill="#ff7eb6" stroke="#0a4f61" stroke-width="8" stroke-linejoin="round"/>
+            <path d="M180 300 Q180 200 250 190 Q320 200 320 300" fill="#0a4f61" opacity=".85"/>
+            <path d="M110 130 l14 28 30 4 -22 20 6 30 -28 -14 -28 14 6 -30 -22 -20 30 -4z" fill="#ffc61a"/>
+            <path d="M380 110 l10 20 22 3 -16 15 4 22 -20 -10 -20 10 4 -22 -16 -15 22 -3z" fill="#9b6bff"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Scene 2: tunel de aventura -->
+      <div id="s2" class="clip scene" data-start="3.6" data-duration="3" data-track-index="1">
+        <div class="fade-top"></div>
+        <div class="title">
+          <div id="s2-a" class="big">Um túnel de</div>
+          <div id="s2-b" class="big"><span class="pill">aventura!</span></div>
+        </div>
+      </div>
+
+      <!-- Scene 3: entra, atravessa, sai -->
+      <div id="s3" class="clip scene" data-start="6.6" data-duration="5.4" data-track-index="1">
+        <div class="fade-top"></div>
+        <div id="steps">
+          <div class="dot on" id="d1">1</div><div class="line" id="l1"></div>
+          <div class="dot" id="d2">2</div><div class="line" id="l2"></div>
+          <div class="dot" id="d3">3</div>
+        </div>
+        <div class="word big" id="w1"><span class="pill pk">Entra...</span></div>
+        <div class="word big" id="w2"><span class="pill pu">Atravessa...</span></div>
+        <div class="word big" id="w3"><span class="pill">Sai sorrindo!</span></div>
+      </div>
+
+      <!-- Scene 4: corpo, coragem, imaginacao -->
+      <div id="s4" class="clip scene" data-start="12" data-duration="5" data-track-index="1">
+        <div id="s4-head"><span class="pill" id="s4-pill">Brincar assim mexe com</span></div>
+        <div id="s4-bar"></div>
+        <div id="chips">
+          <div class="chip p" id="k1">corpo</div>
+          <div class="chip v" id="k2">coragem</div>
+          <div class="chip t" id="k3">imaginação</div>
+        </div>
+      </div>
+
+      <!-- Scene 5: ate a mesa vira diversao -->
+      <div id="s5" class="clip scene" data-start="17" data-duration="3.6" data-track-index="1">
+        <div class="title">
+          <div id="s5-a" class="big">Aqui, até a mesa</div>
+          <div id="s5-b" class="big"><span class="pill">vira diversão!</span></div>
+        </div>
+        <svg id="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="none" stroke="#ffc61a" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round"/></svg>
+      </div>
+
+      <!-- Scene 6: CTA -->
+      <div id="s6" class="clip scene" data-start="20.6" data-duration="5.9" data-track-index="1">
+        <div class="title">
+          <div id="s6-t1" class="big">Vem brincar</div>
+          <div id="s6-t2" class="big"><span class="pill">com a gente!</span></div>
+        </div>
+        <div id="s6-box">
+          <img id="s6-logo" src="assets/logo.png" alt="Kid+ Hotel Infantil" />
+          <div id="s6-cta">
+            <svg viewBox="0 0 100 100"><path d="M50 8 C27 8 8 26 8 49 C8 57 10 64 14 71 L9 92 L31 86 C37 89 43 91 50 91 C73 91 92 72 92 49 C92 26 73 8 50 8Z" fill="none" stroke="#fff" stroke-width="7"/><path d="M36 30 C33 30 30 34 31 40 C33 50 44 63 56 68 C62 70 66 68 68 64 L69 60 L59 54 L54 59 C47 56 42 51 39 44 L44 40 L39 30Z" fill="#fff"/></svg>
+            Agende pelo WhatsApp
+          </div>
+          <div id="s6-handle">@hotelzinhoespacokidmais</div>
+        </div>
+      </div>
+
+      <!-- Audio -->
+      <audio id="music" src="assets/music.wav" data-start="0" data-duration="26.5" data-volume="0.18" data-fade-in="0.5" data-fade-out="1.8" data-track-index="2"></audio>
+      <audio id="vo1" src="assets/vo-tunel.mp3" data-start="0.3" data-media-start="0.0" data-duration="2.95" data-volume="1.2" data-fade-out="0.05" data-track-index="3"></audio>
+      <audio id="vo2" src="assets/vo-tunel.mp3" data-start="3.75" data-media-start="3.33" data-duration="1.75" data-volume="1.2" data-fade-out="0.05" data-track-index="3"></audio>
+      <audio id="vo3" src="assets/vo-tunel.mp3" data-start="6.8" data-media-start="5.42" data-duration="3.95" data-volume="1.2" data-fade-out="0.05" data-track-index="3"></audio>
+      <audio id="vo4" src="assets/vo-tunel.mp3" data-start="12.3" data-media-start="9.72" data-duration="4.1" data-volume="1.2" data-fade-out="0.05" data-track-index="3"></audio>
+      <audio id="vo5" src="assets/vo-tunel.mp3" data-start="17.3" data-media-start="14.08" data-duration="2.45" data-volume="1.2" data-fade-out="0.05" data-track-index="3"></audio>
+      <audio id="vo6" src="assets/vo-tunel.mp3" data-start="21.0" data-media-start="16.82" data-duration="3.05" data-volume="1.2" data-fade-out="0.05" data-track-index="3"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const slam = (sel, t, rot) => tl.fromTo(sel, { scale: 1.8, opacity: 0, rotation: rot || 0 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.38, ease: "back.out(2.2)" }, t);
+      const rise = (sel, t) => tl.fromTo(sel, { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, t);
+      const pop = (sel, t, rot) => tl.fromTo(sel, { scale: 0, rotation: (rot || 0) * 3 }, { scale: 1, rotation: rot || 0, duration: 0.42, ease: "back.out(2.6)" }, t);
+      const out = (sel, t) => tl.to(sel, { opacity: 0, duration: 0.25, ease: "power2.in" }, t);
+      const push = (sel, t, d) => tl.fromTo(sel, { scale: 1.0 }, { scale: 1.07, duration: d, ease: "none" }, t);
+
+      // Decor
+      tl.fromTo("#c1", { x: 0 }, { x: 80, duration: 26.5, ease: "none" }, 0);
+      tl.fromTo("#c2", { x: 0 }, { x: -70, duration: 26.5, ease: "none" }, 0);
+      tl.fromTo("#c3", { x: 0 }, { x: 50, duration: 26.5, ease: "none" }, 0);
+      tl.fromTo("#sun-rays", { rotation: 0, transformOrigin: "50% 50%" }, { rotation: 160, duration: 26.5, ease: "none" }, 0);
+
+      // Scene 1 (0 - 3.6): the question, then the cloth drops on the table
+      tl.fromTo("#s1-a", { y: 0 }, { y: -10, duration: 0.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0.2);
+      slam("#s1-b", 0.75, -6);
+      rise("#s1-c", 1.3);
+      tl.fromTo("#s1-table", { y: 0 }, { y: -16, duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0.4);
+      tl.fromTo("#cloth", { scaleY: 0, transformOrigin: "50% 20%" }, { scaleY: 1, duration: 0.55, ease: "bounce.out" }, 2.4);
+      tl.to("#s1-table", { scale: 1.12, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 1, transformOrigin: "50% 100%" }, 2.95);
+      out("#s1", 3.35);
+
+      // Scene 2 (3.6 - 6.6)
+      push("#v-visao", 3.6, 3);
+      tl.fromTo("#v-visao", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 3.6);
+      slam("#s2-a", 3.7, 4);
+      slam("#s2-b", 4.15, -5);
+      tl.to("#s2-b", { scale: 1.07, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 3 }, 4.7);
+      out("#s2", 6.35);
+
+      // Scene 3 (6.6 - 12): numbered path
+      push("#v-entra", 6.6, 1.5); push("#v-atravessa", 8.1, 1.1); push("#v-sai", 9.2, 2.8);
+      tl.fromTo("#steps", { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 6.65);
+      slam("#w1", 6.8, -4);
+      tl.to("#w1", { opacity: 0, y: -30, duration: 0.2 }, 7.95);
+      tl.fromTo("#l1", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 7.85);
+      tl.fromTo("#d2", { backgroundColor: "#ffffff", color: "#0b7f99", borderColor: "#0b7f99" }, { backgroundColor: "#ffc61a", color: "#0a4f61", borderColor: "#ffffff", duration: 0.15 }, 8.1);
+      tl.fromTo("#d2", { scale: 1 }, { scale: 1.25, duration: 0.15, ease: "power2.out", yoyo: true, repeat: 1 }, 8.1);
+      slam("#w2", 8.1, 4);
+      tl.to("#w2", { opacity: 0, y: -30, duration: 0.2 }, 9.05);
+      tl.fromTo("#l2", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 8.95);
+      tl.fromTo("#d3", { backgroundColor: "#ffffff", color: "#0b7f99", borderColor: "#0b7f99" }, { backgroundColor: "#ffc61a", color: "#0a4f61", borderColor: "#ffffff", duration: 0.15 }, 9.2);
+      tl.fromTo("#d3", { scale: 1 }, { scale: 1.25, duration: 0.15, ease: "power2.out", yoyo: true, repeat: 1 }, 9.2);
+      slam("#w3", 9.25, -5);
+      tl.to("#w3", { scale: 1.07, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 3 }, 9.8);
+      out("#s3", 11.75);
+
+      // Scene 4 (12 - 17): split screen + chips on the seam
+      tl.fromTo("#v-menina", { x: -1080 }, { x: 0, duration: 0.45, ease: "power3.out" }, 12);
+      tl.fromTo("#v-menino", { x: 1080 }, { x: 0, duration: 0.45, ease: "power3.out" }, 12);
+      tl.fromTo("#s4-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, 12.1);
+      pop("#s4-pill", 12.35, -2);
+      pop("#k1", 13.4, -4);
+      pop("#k2", 14.15, 3);
+      pop("#k3", 14.85, -3);
+      out("#s4", 16.75);
+
+      // Scene 5 (17 - 20.6): circle window
+      tl.fromTo("#circle", { scale: 0, opacity: 1, rotation: -20 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.6, ease: "back.out(1.6)" }, 17.05);
+      tl.fromTo("#ring", { scale: 0.6, opacity: 0, rotation: 0 }, { scale: 1, opacity: 1, rotation: 90, duration: 3.4, ease: "power1.out" }, 17.1);
+      push("#v-mesa", 17, 3.6);
+      rise("#s5-a", 17.3);
+      slam("#s5-b", 18.2, 5);
+      tl.to("#circle", { opacity: 0, scale: 0.9, duration: 0.25, ease: "power2.in" }, 20.35);
+      out("#s5", 20.35);
+
+      // Scene 6 (20.6 - 26.5)
+      slam("#s6-t1", 20.7, -4);
+      slam("#s6-t2", 21.1, 4);
+      tl.fromTo("#s6-logo", { scale: 0, rotation: 8 }, { scale: 1, rotation: 0, duration: 0.7, ease: "back.out(1.7)" }, 21.4);
+      tl.fromTo("#s6-cta", { y: 100, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.8)" }, 22.6);
+      tl.to("#s6-cta", { scale: 1.05, duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: 5 }, 23.3);
+      tl.fromTo("#s6-handle", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 23.2);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
