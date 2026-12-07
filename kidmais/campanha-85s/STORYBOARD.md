@@ -1,0 +1,20 @@
+# STORYBOARD — Campanha 85s (1080×1920, 30 fps, 2.550 frames)
+
+Tempos reais, sincronizados com as palavras da narração (TIMELINE.json). Cada cena é um arquivo em `compositions/`.
+
+| # | Tempo | Cena | Layout e movimento | Sincronia |
+|---|---|---|---|---|
+| 01 | 00:00.0–00:08.4 | **Gancho** `cena-01-gancho.html` | Fundo céu. "PRECISANDO DE UM" bate na tela no frame 0, e a pílula "HOTELZINHO INFANTIL?" entra girando. Relógio (ponteiros correndo) e calendário (folhas virando) flutuam nas laterais. Um alfinete de mapa cai com "Em Sertãozinho?". Uma bolha orgânica cresce e revela a foto da criança sorrindo (Ken Burns), com corações. | "Sertãozinho" 1,1s · "confiança" 3,3s → foto |
+| 02 | 00:08.4–00:19.4 | **Rotina** `cena-02-rotina.html` | Fundo turquesa. Três batidas em layouts diferentes: "Trabalho." com maleta, "Compromissos." com calendário marcando checks e "Uma rotina que não para." com relógio girando rápido e setas em loop. Os ícones giram em espiral e se fundem num círculo branco, que vira a moldura da foto. "Seu filho merece / carinho e atenção." | "rotina" 10,5s · "carinho" 14,4s |
+| 03 | 00:19.4–00:26.4 | **Marca** `cena-03-marca.html` | A transição em diagonal entra no céu. Quatro bolhas coloridas da marca giram e implodem no centro, e o logo oficial salta (com raios). Duas polaroides das crianças entram pelas laterais. "Conheça o / Espaço Kid Mais!" | "conhecer" 21,9s · "Espaço" 23,2s |
+| 04 | 00:26.4–00:35.6 | **Acolhimento** `cena-04-acolhimento.html` | Colagem de três fotos em formas orgânicas (arco, bolha e círculo) que entram com máscaras. Coração e estrelas desenhados à mão traçam a si mesmos e tocam as molduras. As palavras "ACOLHIMENTO", "CARINHO" e "CUIDADO" se empilham em adesivos de cores diferentes. | "acolher" 28,6s |
+| 05 | 00:35.6–00:46.6 | **Experiência** `cena-05-experiencia.html` | Fundo amarelo com raios girando. Quatro batidas com animações diferentes: **Brincadeiras** (foto inclinada desliza com rastro), **Descobertas** (lupa circular revela a foto), **Amizades** (duas fotos se encontram e um coração as une), **Diversão** (zoom com moldura ondulada e confete). | "brincar" 37,0 · "descobrir" 37,6 · "amizades" 40,5 · "alegria" 42,7 |
+| 06 | 00:46.6–00:57.0 | **Memórias** `cena-06-memorias.html` | Ritmo mais lento. Foto grande com borda suave e aproximação lenta, brilhos flutuando e uma segunda foto em polaroide atrás. "Pequenos momentos." em tamanho pequeno; a palavra "pequenos" encolhe até virar um ponto, que explode em "GRANDES" gigante e na pílula "memórias." | "pequenas" 49,3 · "grandes" 51,9 |
+| 07 | 00:57.0–01:06.4 | **Benefício** `cena-07-beneficio.html` | Onda turquesa fluida. A foto das crianças em arco mostra "Mais alegria para seu filho." Em "tranquilidade", o texto se transforma: o "Mais" fica, e o resto rola para "tranquilidade para você.". A foto encolhe para um selo e entram nuvens calmas e uma xícara. O par final fica empilhado: o principal grande e o complementar menor. | "filho" 58,6 · "tranquilidade" 62,0 |
+| 08 | 01:06.4–01:15.8 | **Convite** `cena-08-convite.html` | Transição em diagonal energética. Faixas turquesa em movimento e três polaroides em leque no topo. "AGENDE SUA VISITA!" com pulso discreto, depois o ícone do WhatsApp com "Fale com nossa equipe pelo WhatsApp." (texto, sem forma de botão) e o alfinete "Sertãozinho – SP". "Toque em Enviar mensagem" com uma seta animada apontando para o botão do anúncio. | "Clique" 69,1 · "converse" 70,8 · "agende" 73,0 |
+| 09 | 01:15.8–01:25.0 | **Assinatura** `cena-09-assinatura.html` | Céu limpo. Logo oficial, "HOTELZINHO ESPAÇO KID MAIS" e o slogan em duas linhas sincronizadas com a voz. "Agende sua visita pelo WhatsApp." e "Sertãozinho – SP" ficam visíveis até o último frame. | "Mais tranquilidade" 78,7 · "Mais alegria" 80,5 |
+
+**Camadas permanentes**
+- `fundo.html`: céu em degradê, nuvens à deriva e textura pontilhada suave.
+- `transicoes.html`: formas de cor que cobrem e revelam a tela em cada troca de cena.
+- `legendas.html`: legendas sincronizadas palavra a palavra. Ficam ocultas nas cenas 8 e 9, onde o texto principal já diz o mesmo; o `legendas.srt` traz todas.

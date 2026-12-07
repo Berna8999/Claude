@@ -1,0 +1,128 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Fredoka", sans-serif; }
+    #c5-bg { position: absolute; inset: 0; background: #ffc61a; }
+    #c5-rays { position: absolute; left: -760px; top: -40px; width: 2600px; height: 2600px; }
+    .c5-lab { position: absolute; left: 0; right: 0; top: 300px; text-align: center; }
+    .c5-lab .km-tag { font-size: 100px; }
+    .c5-fr { position: absolute; }
+    #c5-f1 { left: 230px; top: 500px; width: 620px; height: 700px; }
+    .c5-ghost { position: absolute; left: 230px; top: 500px; width: 620px; height: 700px; background: #fff; border-radius: 10px; }
+    #c5-lens { position: absolute; left: 200px; top: 480px; width: 680px; height: 680px; }
+    #c5-f3a { left: 70px; top: 520px; width: 460px; height: 600px; }
+    #c5-f3b { left: 550px; top: 540px; width: 460px; height: 600px; }
+    #c5-love { position: absolute; left: 450px; top: 760px; width: 180px; height: 162px; }
+    #c5-wave { position: absolute; left: 180px; top: 480px; width: 720px; height: 720px; }
+    .c5-cf { position: absolute; left: 530px; top: 830px; width: 24px; height: 40px; border-radius: 6px; }
+  </style>
+  <div id="root" data-composition-id="c5" data-width="1080" data-height="1920">
+    <div id="c5-bg">
+      <svg id="c5-rays" viewBox="-100 -100 200 200"><g id="c5-rg" fill="#ffd95a">
+        <path d="M0 0 L-9 -100 L9 -100Z"/><path d="M0 0 L-9 -100 L9 -100Z" transform="rotate(24)"/><path d="M0 0 L-9 -100 L9 -100Z" transform="rotate(48)"/><path d="M0 0 L-9 -100 L9 -100Z" transform="rotate(72)"/><path d="M0 0 L-9 -100 L9 -100Z" transform="rotate(96)"/>
+        <path d="M0 0 L-9 -100 L9 -100Z" transform="rotate(120)"/><path d="M0 0 L-9 -100 L9 -100Z" transform="rotate(144)"/><path d="M0 0 L-9 -100 L9 -100Z" transform="rotate(168)"/><path d="M0 0 L-9 -100 L9 -100Z" transform="rotate(192)"/><path d="M0 0 L-9 -100 L9 -100Z" transform="rotate(216)"/>
+        <path d="M0 0 L-9 -100 L9 -100Z" transform="rotate(240)"/><path d="M0 0 L-9 -100 L9 -100Z" transform="rotate(264)"/><path d="M0 0 L-9 -100 L9 -100Z" transform="rotate(288)"/><path d="M0 0 L-9 -100 L9 -100Z" transform="rotate(312)"/><path d="M0 0 L-9 -100 L9 -100Z" transform="rotate(336)"/>
+      </g></svg>
+    </div>
+
+    <!-- 1 · Brincadeiras: foto desliza com rastro -->
+    <div class="c5-ghost" id="c5-g1"></div>
+    <div class="c5-ghost" id="c5-g2"></div>
+    <div class="km-frame c5-fr" id="c5-f1"><img src="assets/fotos/foto-04-tunel-sorriso.jpg" alt="Criança sorrindo no túnel" /></div>
+
+    <!-- 2 · Descobertas: lupa revela a foto -->
+    <svg id="c5-lens" viewBox="0 0 680 680" data-layout-allow-overflow>
+      <defs><clipPath id="c5-lclip"><circle id="c5-lc" cx="340" cy="320" r="290"/></clipPath></defs>
+      <g clip-path="url(#c5-lclip)"><image id="c5-i2" href="assets/fotos/foto-09-maos-textura.jpg" x="40" y="-300" width="600" height="1333" preserveAspectRatio="xMidYMid slice"/></g>
+      <g id="c5-glass">
+        <circle cx="340" cy="320" r="290" fill="none" stroke="#fff" stroke-width="22"/>
+        <circle cx="340" cy="320" r="304" fill="none" stroke="#0a4f61" stroke-width="8"/>
+        <line x1="545" y1="525" x2="650" y2="630" stroke="#0a4f61" stroke-width="54" stroke-linecap="round"/>
+        <line x1="545" y1="525" x2="650" y2="630" stroke="#9b6bff" stroke-width="36" stroke-linecap="round"/>
+      </g>
+    </svg>
+
+    <!-- 3 · Amizades: duas fotos se encontram -->
+    <div class="km-frame c5-fr" id="c5-f3a"><img src="assets/fotos/foto-03-trio-mesa.jpg" alt="Crianças brincando juntas" /></div>
+    <div class="km-frame c5-fr" id="c5-f3b"><img src="assets/fotos/foto-06-amigas-textura.jpg" alt="Amigas na brincadeira" /></div>
+    <svg id="c5-love" viewBox="0 0 100 90"><path d="M50 86 C10 58 0 36 8 20 C18 0 42 2 50 20 C58 2 82 0 92 20 C100 36 90 58 50 86Z" fill="#ff7eb6" stroke="#fff" stroke-width="6"/></svg>
+
+    <!-- 4 · Diversão: moldura ondulada + confete -->
+    <svg id="c5-wave" viewBox="0 0 720 720" data-layout-allow-overflow>
+      <defs><clipPath id="c5-wclip"><path id="c5-wp" d=""/></clipPath></defs>
+      <g clip-path="url(#c5-wclip)"><image id="c5-i4" href="assets/fotos/foto-05-roda-textura.jpg" x="0" y="-440" width="720" height="1600" preserveAspectRatio="xMidYMid slice"/></g>
+      <path id="c5-wr" d="" fill="none" stroke="#fff" stroke-width="18"/>
+    </svg>
+    <div id="c5-conf"></div>
+
+    <div class="c5-lab" id="c5-l1"><span class="km-tag branco" id="c5-k1">Brincadeiras</span></div>
+    <div class="c5-lab" id="c5-l2"><span class="km-tag branco" id="c5-k2">Descobertas</span></div>
+    <div class="c5-lab" id="c5-l3"><span class="km-tag branco" id="c5-k3">Amizades</span></div>
+    <div class="c5-lab" id="c5-l4"><span class="km-tag branco" id="c5-k4">Diversão</span></div>
+  </div>
+  <script>
+    // moldura ondulada (12 ondas) desenhada por código
+    (function () {
+      let d = "";
+      const n = 12, steps = 240;
+      for (let i = 0; i <= steps; i++) {
+        const a = (i / steps) * Math.PI * 2;
+        const r = 320 + 18 * Math.sin(a * n);
+        d += (i ? "L" : "M") + (360 + r * Math.cos(a)).toFixed(1) + " " + (360 + r * Math.sin(a)).toFixed(1) + " ";
+      }
+      d += "Z";
+      document.getElementById("c5-wp").setAttribute("d", d);
+      document.getElementById("c5-wr").setAttribute("d", d);
+      // confete
+      const cols = ["#ff7eb6", "#9b6bff", "#13a5c4", "#fff", "#0b7f99", "#ff7eb6"];
+      const box = document.getElementById("c5-conf");
+      for (let i = 0; i < 26; i++) {
+        const el = document.createElement("div");
+        el.className = "c5-cf"; el.id = "c5-cf" + i; el.style.background = cols[i % cols.length];
+        box.appendChild(el);
+      }
+    })();
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#c5-rays", { rotation: 0 }, { rotation: 60, duration: 11, ease: "none" }, 0);
+
+    // 1 · Brincadeiras (rótulo desliza; fala "brincar" 1,43)
+    tl.fromTo("#c5-k1", { x: -900, skewX: 20 }, { x: 0, skewX: 0, duration: 0.45, ease: "power4.out" }, 0.4);
+    tl.fromTo("#c5-g2", { x: -1400, rotation: -6, opacity: 0.25 }, { x: 0, rotation: -6, opacity: 0, duration: 0.75, ease: "power3.out" }, 0.55);
+    tl.fromTo("#c5-g1", { x: -1300, rotation: -6, opacity: 0.45 }, { x: 0, rotation: -6, opacity: 0, duration: 0.7, ease: "power3.out" }, 0.6);
+    tl.fromTo("#c5-f1", { x: -1200, rotation: -16 }, { x: 0, rotation: -6, duration: 0.65, ease: "power3.out" }, 0.62);
+    tl.to("#c5-f1", { x: 1200, rotation: 10, opacity: 0, duration: 0.45, ease: "power3.in" }, 1.85);
+    tl.to("#c5-k1", { x: 1000, opacity: 0, duration: 0.35, ease: "power3.in" }, 1.85);
+    tl.set("#c5-k1", { x: 0 }, 2.3);
+
+    // 2 · Descobertas (lupa revela; fala "descobrir" 1,99 · "sorrisos" 3,39)
+    tl.fromTo("#c5-k2", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2)" }, 2.05);
+    tl.fromTo("#c5-lc", { attr: { r: 1 } }, { attr: { r: 290 }, duration: 0.8, ease: "power3.out" }, 2.15);
+    tl.fromTo("#c5-glass", { scale: 0.2, opacity: 0, rotation: -60, svgOrigin: "340 320" }, { scale: 1, opacity: 1, rotation: 0, svgOrigin: "340 320", duration: 0.8, ease: "back.out(1.6)" }, 2.15);
+    tl.fromTo("#c5-i2", { scale: 1.5, svgOrigin: "340 320" }, { scale: 1.05, svgOrigin: "340 320", duration: 2.6, ease: "sine.out" }, 2.15);
+    tl.to("#c5-lens", { x: 20, y: -14, duration: 0.7, ease: "sine.inOut", yoyo: true, repeat: 2 }, 2.9);
+    tl.to("#c5-lens", { scale: 0, rotation: 30, duration: 0.35, ease: "back.in(1.6)" }, 4.65);
+    tl.to("#c5-k2", { scale: 0, opacity: 0, duration: 0.3, ease: "power2.in" }, 4.65);
+
+    // 3 · Amizades (fala "amizades" 4,91)
+    tl.fromTo("#c5-k3", { y: -500, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "bounce.out" }, 4.85);
+    tl.fromTo("#c5-f3a", { x: -700, rotation: -20 }, { x: 0, rotation: -5, duration: 0.6, ease: "power3.out" }, 4.95);
+    tl.fromTo("#c5-f3b", { x: 700, rotation: 20 }, { x: 0, rotation: 5, duration: 0.6, ease: "power3.out" }, 4.95);
+    tl.fromTo("#c5-love", { scale: 0, rotation: -30 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2.6)" }, 5.5);
+    tl.to("#c5-love", { scale: 1.18, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut" }, 6.0);
+    tl.to(["#c5-f3a", "#c5-f3b", "#c5-love"], { scale: 0, duration: 0.35, ease: "back.in(1.4)" }, 6.85);
+    tl.to("#c5-k3", { y: -400, opacity: 0, duration: 0.3, ease: "power2.in" }, 6.85);
+
+    // 4 · Diversão (fala "alegria" 7,07)
+    tl.fromTo("#c5-k4", { scale: 0, rotation: -200 }, { scale: 1, rotation: -3, duration: 0.6, ease: "back.out(1.8)" }, 7.05);
+    tl.fromTo("#c5-wave", { scale: 0.2, rotation: -40, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.7, ease: "back.out(1.6)" }, 7.1);
+    tl.fromTo("#c5-i4", { scale: 1.4, svgOrigin: "360 360" }, { scale: 1.05, svgOrigin: "360 360", duration: 3.8, ease: "sine.out" }, 7.1);
+    tl.to("#c5-wave", { rotation: 8, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, 7.9);
+    for (let i = 0; i < 26; i++) {
+      const a = (i / 26) * Math.PI * 2 + (i % 3) * 0.3;
+      const dist = 380 + (i % 5) * 70;
+      tl.fromTo("#c5-cf" + i, { x: 0, y: 0, rotation: 0, scale: 0, opacity: 1 },
+        { x: Math.cos(a) * dist, y: Math.sin(a) * dist * 0.9 + 160, rotation: 360 + i * 40, scale: 1, opacity: 0, duration: 1.6, ease: "power2.out" }, 7.3 + (i % 4) * 0.03);
+    }
+    tl.to("#c5-k4", { y: -10, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 3 }, 8.0);
+    window.__timelines["c5"] = tl;
+  </script>
+</template>

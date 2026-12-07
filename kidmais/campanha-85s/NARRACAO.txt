@@ -1,0 +1,31 @@
+NARRAÇÃO — HOTELZINHO ESPAÇO KID MAIS — CAMPANHA 85s
+Arquivo: assets/audio/narracao-kidmais.mp3 (áudio único e contínuo, 59,7s)
+Voz: Vitoria — Brazilian Female Narration (ElevenLabs, vjVNnbXz7eaZxrKoH3V8), aprovada pelo cliente
+Modelo: eleven_v4, com tags de interpretação
+Timestamps por palavra: assets/audio/narracao-palavras.json (ElevenLabs Scribe)
+
+TEXTO ENVIADO À ELEVENLABS (com tags):
+
+[warmly] Você é de Sertãozinho e precisa de um lugar de confiança para cuidar do seu filho enquanto trabalha ou resolve seus compromissos? [pause]
+A gente sabe que, com uma rotina tão corrida, encontrar um lugar onde seu filho possa receber carinho, atenção e cuidado faz toda a diferença. [pause]
+[happy] É por isso que você precisa conhecer o Hotelzinho Espaço Kid Mais! [pause]
+[warmly] Um espaço pensado para acolher as crianças e tornar cada momento da infância ainda mais especial. [pause]
+[happy] Aqui, brincar é descobrir, compartilhar sorrisos, fazer novas amizades e viver momentos cheios de alegria. [pause]
+[softly] Porque a infância é feita de pequenas experiências que se transformam em grandes memórias. [pause]
+[warmly] E enquanto seu filho se diverte, você pode cuidar dos seus compromissos com mais tranquilidade. [pause]
+[happy] Que tal conhecer de perto tudo isso? Clique em Enviar mensagem, converse com nossa equipe pelo WhatsApp e agende sua visita. [pause]
+[excited] Hotelzinho Espaço Kid Mais. [warmly] Mais tranquilidade para os pais. Mais alegria para as crianças!
+
+POSICIONAMENTO NO VÍDEO (cada frase entra na sua cena; detalhes em TIMELINE.json > narracao.trechos)
+vo1 00:00.5  gancho
+vo2 00:09.0  identificação
+vo3 00:20.4  apresentação da marca
+vo4 00:27.2  acolhimento
+vo5 00:36.4  experiência das crianças
+vo6 00:47.6  conexão emocional
+vo7 00:57.8  benefício para os pais
+vo8 01:07.0  convite (CTA)
+vo9 01:16.2  assinatura — a fala termina em 01:22.4; o CTA fica sozinho na tela até 01:25.0
+
+Para regravar: gere de novo com o texto acima, salve por cima do MP3, transcreva (Scribe) para atualizar
+narracao-palavras.json e rode tools/make_timeline.py e tools/build_audio.py.

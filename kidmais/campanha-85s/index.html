@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Kid Mais — campanha 85s</title>
+    <link rel="stylesheet" href="assets/identidade-visual/marca.css" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #7fd6f2; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .host { position: absolute; inset: 0; }
+      #fundo { z-index: 0; }
+      .cena { z-index: 2; }
+      #legendas { z-index: 6; }
+      #transicoes { z-index: 9; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="85" data-width="1080" data-height="1920">
+
+      <!-- Camada permanente: céu, nuvens e textura -->
+      <div id="fundo" class="host" data-composition-id="fundo" data-composition-src="compositions/fundo.html" data-start="0" data-duration="85" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <!-- Cenas (tempos: TIMELINE.json > cenas) -->
+      <div id="c1" class="host cena" data-composition-id="c1" data-composition-src="compositions/cena-01-gancho.html" data-start="0" data-duration="8.4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="c2" class="host cena" data-composition-id="c2" data-composition-src="compositions/cena-02-rotina.html" data-start="8.4" data-duration="11" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="c3" class="host cena" data-composition-id="c3" data-composition-src="compositions/cena-03-marca.html" data-start="19.4" data-duration="7" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="c4" class="host cena" data-composition-id="c4" data-composition-src="compositions/cena-04-acolhimento.html" data-start="26.4" data-duration="9.2" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="c5" class="host cena" data-composition-id="c5" data-composition-src="compositions/cena-05-experiencia.html" data-start="35.6" data-duration="11" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="c6" class="host cena" data-composition-id="c6" data-composition-src="compositions/cena-06-memorias.html" data-start="46.6" data-duration="10.4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="c7" class="host cena" data-composition-id="c7" data-composition-src="compositions/cena-07-beneficio.html" data-start="57" data-duration="9.4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="c8" class="host cena" data-composition-id="c8" data-composition-src="compositions/cena-08-convite.html" data-start="66.4" data-duration="9.4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="c9" class="host cena" data-composition-id="c9" data-composition-src="compositions/cena-09-assinatura.html" data-start="75.8" data-duration="9.2" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <!-- Legendas sincronizadas (geradas por tools/build_captions.py) -->
+      <div id="legendas" class="host" data-composition-id="legendas" data-composition-src="compositions/legendas.html" data-start="0" data-duration="85" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+
+      <!-- Transições entre cenas -->
+      <div id="transicoes" class="host" data-composition-id="transicoes" data-composition-src="compositions/transicoes.html" data-start="0" data-duration="85" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <!-- Narração: um único MP3, cada frase na sua cena -->
+      <audio id="vo1" src="assets/audio/narracao-kidmais.mp3" data-start="0.5" data-media-start="0" data-duration="7.4" data-volume="1" data-fade-out="0.05" data-track-index="5"></audio>
+      <audio id="vo2" src="assets/audio/narracao-kidmais.mp3" data-start="9" data-media-start="8.08" data-duration="8.8" data-volume="1" data-fade-out="0.05" data-track-index="5"></audio>
+      <audio id="vo3" src="assets/audio/narracao-kidmais.mp3" data-start="20.4" data-media-start="17.17" data-duration="4.1" data-volume="1" data-fade-out="0.05" data-track-index="5"></audio>
+      <audio id="vo4" src="assets/audio/narracao-kidmais.mp3" data-start="27.2" data-media-start="21.49" data-duration="6.3" data-volume="1" data-fade-out="0.05" data-track-index="5"></audio>
+      <audio id="vo5" src="assets/audio/narracao-kidmais.mp3" data-start="36.4" data-media-start="28.05" data-duration="6.85" data-volume="1" data-fade-out="0.05" data-track-index="5"></audio>
+      <audio id="vo6" src="assets/audio/narracao-kidmais.mp3" data-start="47.6" data-media-start="35.17" data-duration="5.45" data-volume="1" data-fade-out="0.05" data-track-index="5"></audio>
+      <audio id="vo7" src="assets/audio/narracao-kidmais.mp3" data-start="57.8" data-media-start="40.92" data-duration="5" data-volume="1" data-fade-out="0.05" data-track-index="5"></audio>
+      <audio id="vo8" src="assets/audio/narracao-kidmais.mp3" data-start="67" data-media-start="46.2" data-duration="7.1" data-volume="1" data-fade-out="0.05" data-track-index="5"></audio>
+      <audio id="vo9" src="assets/audio/narracao-kidmais.mp3" data-start="76.2" data-media-start="53.49" data-duration="6.19" data-volume="1" data-fade-out="0.1" data-track-index="5"></audio>
+
+      <!-- Trilha original (ducking já aplicado) e efeitos sonoros posicionados -->
+      <audio id="trilha" src="assets/audio/trilha-kidmais.wav" data-start="0" data-duration="85" data-volume="0.55" data-track-index="6"></audio>
+      <audio id="efeitos" src="assets/audio/sfx-mix.wav" data-start="0" data-duration="85" data-volume="0.5" data-track-index="7"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

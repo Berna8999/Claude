@@ -1,0 +1,1457 @@
+{
+  "projeto": "Hotelzinho Espaço Kid Mais — campanha 85s",
+  "fps": 30,
+  "duracao": 85.0,
+  "frames": 2550,
+  "resolucao": [
+    1080,
+    1920
+  ],
+  "narracao": {
+    "arquivo": "assets/audio/narracao-kidmais.mp3",
+    "voz": "Vitoria (vjVNnbXz7eaZxrKoH3V8)",
+    "modelo": "eleven_v4",
+    "trechos": [
+      {
+        "id": "vo1",
+        "inicio": 0.5,
+        "media_inicio": 0.0,
+        "duracao": 7.4
+      },
+      {
+        "id": "vo2",
+        "inicio": 9.0,
+        "media_inicio": 8.08,
+        "duracao": 8.8
+      },
+      {
+        "id": "vo3",
+        "inicio": 20.4,
+        "media_inicio": 17.17,
+        "duracao": 4.1
+      },
+      {
+        "id": "vo4",
+        "inicio": 27.2,
+        "media_inicio": 21.49,
+        "duracao": 6.3
+      },
+      {
+        "id": "vo5",
+        "inicio": 36.4,
+        "media_inicio": 28.05,
+        "duracao": 6.85
+      },
+      {
+        "id": "vo6",
+        "inicio": 47.6,
+        "media_inicio": 35.17,
+        "duracao": 5.45
+      },
+      {
+        "id": "vo7",
+        "inicio": 57.8,
+        "media_inicio": 40.92,
+        "duracao": 5.0
+      },
+      {
+        "id": "vo8",
+        "inicio": 67.0,
+        "media_inicio": 46.2,
+        "duracao": 7.1
+      },
+      {
+        "id": "vo9",
+        "inicio": 76.2,
+        "media_inicio": 53.49,
+        "duracao": 6.19
+      }
+    ]
+  },
+  "cenas": [
+    {
+      "id": "cena-01-gancho",
+      "inicio": 0.0,
+      "fim": 8.4,
+      "titulo": "Gancho comercial"
+    },
+    {
+      "id": "cena-02-rotina",
+      "inicio": 8.4,
+      "fim": 19.4,
+      "titulo": "Identificação com os pais"
+    },
+    {
+      "id": "cena-03-marca",
+      "inicio": 19.4,
+      "fim": 26.4,
+      "titulo": "Apresentação da marca"
+    },
+    {
+      "id": "cena-04-acolhimento",
+      "inicio": 26.4,
+      "fim": 35.6,
+      "titulo": "Acolhimento"
+    },
+    {
+      "id": "cena-05-experiencia",
+      "inicio": 35.6,
+      "fim": 46.6,
+      "titulo": "Experiência das crianças"
+    },
+    {
+      "id": "cena-06-memorias",
+      "inicio": 46.6,
+      "fim": 57.0,
+      "titulo": "Conexão emocional"
+    },
+    {
+      "id": "cena-07-beneficio",
+      "inicio": 57.0,
+      "fim": 66.4,
+      "titulo": "Benefício para os pais"
+    },
+    {
+      "id": "cena-08-convite",
+      "inicio": 66.4,
+      "fim": 75.8,
+      "titulo": "Convite e conversão"
+    },
+    {
+      "id": "cena-09-assinatura",
+      "inicio": 75.8,
+      "fim": 85.0,
+      "titulo": "Assinatura final"
+    }
+  ],
+  "legendas": [
+    {
+      "inicio": 0.58,
+      "fim": 2.62,
+      "texto": "Você é de Sertãozinho e precisa",
+      "na_tela": true
+    },
+    {
+      "inicio": 2.62,
+      "fim": 3.94,
+      "texto": "de um lugar de confiança",
+      "na_tela": true
+    },
+    {
+      "inicio": 3.94,
+      "fim": 5.42,
+      "texto": "para cuidar do seu filho enquanto",
+      "na_tela": true
+    },
+    {
+      "inicio": 5.42,
+      "fim": 7.81,
+      "texto": "trabalha ou resolve seus compromissos?",
+      "na_tela": true
+    },
+    {
+      "inicio": 9.04,
+      "fim": 10.24,
+      "texto": "A gente sabe que,",
+      "na_tela": true
+    },
+    {
+      "inicio": 10.24,
+      "fim": 12.04,
+      "texto": "com uma rotina tão corrida,",
+      "na_tela": true
+    },
+    {
+      "inicio": 12.04,
+      "fim": 13.64,
+      "texto": "encontrar um lugar onde seu filho",
+      "na_tela": true
+    },
+    {
+      "inicio": 13.64,
+      "fim": 16.28,
+      "texto": "possa receber carinho, atenção e cuidado",
+      "na_tela": true
+    },
+    {
+      "inicio": 16.28,
+      "fim": 17.72,
+      "texto": "faz toda a diferença.",
+      "na_tela": true
+    },
+    {
+      "inicio": 20.43,
+      "fim": 22.39,
+      "texto": "É por isso que você precisa conhecer",
+      "na_tela": true
+    },
+    {
+      "inicio": 22.39,
+      "fim": 24.46,
+      "texto": "o Hotelzinho Espaço Kid Mais!",
+      "na_tela": true
+    },
+    {
+      "inicio": 27.23,
+      "fim": 28.43,
+      "texto": "Um espaço pensado",
+      "na_tela": true
+    },
+    {
+      "inicio": 28.43,
+      "fim": 29.83,
+      "texto": "para acolher as crianças",
+      "na_tela": true
+    },
+    {
+      "inicio": 29.83,
+      "fim": 31.87,
+      "texto": "e tornar cada momento da infância",
+      "na_tela": true
+    },
+    {
+      "inicio": 31.87,
+      "fim": 33.45,
+      "texto": "ainda mais especial.",
+      "na_tela": true
+    },
+    {
+      "inicio": 36.43,
+      "fim": 38.35,
+      "texto": "Aqui, brincar é descobrir,",
+      "na_tela": true
+    },
+    {
+      "inicio": 38.35,
+      "fim": 39.82,
+      "texto": "compartilhar sorrisos,",
+      "na_tela": true
+    },
+    {
+      "inicio": 39.82,
+      "fim": 41.15,
+      "texto": "fazer novas amizades",
+      "na_tela": true
+    },
+    {
+      "inicio": 41.15,
+      "fim": 43.21,
+      "texto": "e viver momentos cheios de alegria.",
+      "na_tela": true
+    },
+    {
+      "inicio": 47.63,
+      "fim": 49.07,
+      "texto": "Porque a infância é feita",
+      "na_tela": true
+    },
+    {
+      "inicio": 49.07,
+      "fim": 50.67,
+      "texto": "de pequenas experiências",
+      "na_tela": true
+    },
+    {
+      "inicio": 50.67,
+      "fim": 52.99,
+      "texto": "que se transformam em grandes memórias.",
+      "na_tela": true
+    },
+    {
+      "inicio": 57.83,
+      "fim": 59.68,
+      "texto": "E enquanto seu filho se diverte,",
+      "na_tela": true
+    },
+    {
+      "inicio": 59.68,
+      "fim": 61.52,
+      "texto": "você pode cuidar dos seus compromissos",
+      "na_tela": true
+    },
+    {
+      "inicio": 61.52,
+      "fim": 62.75,
+      "texto": "com mais tranquilidade.",
+      "na_tela": true
+    },
+    {
+      "inicio": 67.03,
+      "fim": 69.12,
+      "texto": "Que tal conhecer de perto tudo isso?",
+      "na_tela": false
+    },
+    {
+      "inicio": 69.12,
+      "fim": 70.8,
+      "texto": "Clique em Enviar mensagem,",
+      "na_tela": false
+    },
+    {
+      "inicio": 70.8,
+      "fim": 72.88,
+      "texto": "converse com nossa equipe pelo WhatsApp",
+      "na_tela": false
+    },
+    {
+      "inicio": 72.88,
+      "fim": 74.05,
+      "texto": "e agende sua visita.",
+      "na_tela": false
+    },
+    {
+      "inicio": 76.23,
+      "fim": 78.67,
+      "texto": "Hotelzinho Espaço Kid Mais.",
+      "na_tela": false
+    },
+    {
+      "inicio": 78.67,
+      "fim": 80.47,
+      "texto": "Mais tranquilidade para os pais.",
+      "na_tela": false
+    },
+    {
+      "inicio": 80.47,
+      "fim": 82.39,
+      "texto": "Mais alegria para as crianças!",
+      "na_tela": false
+    }
+  ],
+  "palavras_no_video": [
+    {
+      "palavra": "Você",
+      "tempo": 0.58
+    },
+    {
+      "palavra": "é",
+      "tempo": 0.9
+    },
+    {
+      "palavra": "de",
+      "tempo": 0.98
+    },
+    {
+      "palavra": "Sertãozinho",
+      "tempo": 1.14
+    },
+    {
+      "palavra": "e",
+      "tempo": 2.1
+    },
+    {
+      "palavra": "precisa",
+      "tempo": 2.3
+    },
+    {
+      "palavra": "de",
+      "tempo": 2.62
+    },
+    {
+      "palavra": "um",
+      "tempo": 2.7
+    },
+    {
+      "palavra": "lugar",
+      "tempo": 2.78
+    },
+    {
+      "palavra": "de",
+      "tempo": 3.06
+    },
+    {
+      "palavra": "confiança",
+      "tempo": 3.3
+    },
+    {
+      "palavra": "para",
+      "tempo": 3.94
+    },
+    {
+      "palavra": "cuidar",
+      "tempo": 4.06
+    },
+    {
+      "palavra": "do",
+      "tempo": 4.38
+    },
+    {
+      "palavra": "seu",
+      "tempo": 4.5
+    },
+    {
+      "palavra": "filho",
+      "tempo": 4.74
+    },
+    {
+      "palavra": "enquanto",
+      "tempo": 5.06
+    },
+    {
+      "palavra": "trabalha",
+      "tempo": 5.42
+    },
+    {
+      "palavra": "ou",
+      "tempo": 6.1
+    },
+    {
+      "palavra": "resolve",
+      "tempo": 6.26
+    },
+    {
+      "palavra": "seus",
+      "tempo": 6.7
+    },
+    {
+      "palavra": "compromissos?",
+      "tempo": 6.9
+    },
+    {
+      "palavra": "A",
+      "tempo": 9.04
+    },
+    {
+      "palavra": "gente",
+      "tempo": 9.16
+    },
+    {
+      "palavra": "sabe",
+      "tempo": 9.48
+    },
+    {
+      "palavra": "que,",
+      "tempo": 9.88
+    },
+    {
+      "palavra": "com",
+      "tempo": 10.24
+    },
+    {
+      "palavra": "uma",
+      "tempo": 10.36
+    },
+    {
+      "palavra": "rotina",
+      "tempo": 10.52
+    },
+    {
+      "palavra": "tão",
+      "tempo": 11.08
+    },
+    {
+      "palavra": "corrida,",
+      "tempo": 11.32
+    },
+    {
+      "palavra": "encontrar",
+      "tempo": 12.04
+    },
+    {
+      "palavra": "um",
+      "tempo": 12.52
+    },
+    {
+      "palavra": "lugar",
+      "tempo": 12.6
+    },
+    {
+      "palavra": "onde",
+      "tempo": 13.0
+    },
+    {
+      "palavra": "seu",
+      "tempo": 13.16
+    },
+    {
+      "palavra": "filho",
+      "tempo": 13.4
+    },
+    {
+      "palavra": "possa",
+      "tempo": 13.64
+    },
+    {
+      "palavra": "receber",
+      "tempo": 13.88
+    },
+    {
+      "palavra": "carinho,",
+      "tempo": 14.44
+    },
+    {
+      "palavra": "atenção",
+      "tempo": 15.2
+    },
+    {
+      "palavra": "e",
+      "tempo": 15.6
+    },
+    {
+      "palavra": "cuidado",
+      "tempo": 15.72
+    },
+    {
+      "palavra": "faz",
+      "tempo": 16.28
+    },
+    {
+      "palavra": "toda",
+      "tempo": 16.68
+    },
+    {
+      "palavra": "a",
+      "tempo": 16.92
+    },
+    {
+      "palavra": "diferença.",
+      "tempo": 17.0
+    },
+    {
+      "palavra": "É",
+      "tempo": 20.43
+    },
+    {
+      "palavra": "por",
+      "tempo": 20.59
+    },
+    {
+      "palavra": "isso",
+      "tempo": 20.83
+    },
+    {
+      "palavra": "que",
+      "tempo": 21.07
+    },
+    {
+      "palavra": "você",
+      "tempo": 21.19
+    },
+    {
+      "palavra": "precisa",
+      "tempo": 21.47
+    },
+    {
+      "palavra": "conhecer",
+      "tempo": 21.87
+    },
+    {
+      "palavra": "o",
+      "tempo": 22.39
+    },
+    {
+      "palavra": "Hotelzinho",
+      "tempo": 22.51
+    },
+    {
+      "palavra": "Espaço",
+      "tempo": 23.23
+    },
+    {
+      "palavra": "Kid",
+      "tempo": 23.71
+    },
+    {
+      "palavra": "Mais!",
+      "tempo": 24.03
+    },
+    {
+      "palavra": "Um",
+      "tempo": 27.23
+    },
+    {
+      "palavra": "espaço",
+      "tempo": 27.39
+    },
+    {
+      "palavra": "pensado",
+      "tempo": 27.79
+    },
+    {
+      "palavra": "para",
+      "tempo": 28.43
+    },
+    {
+      "palavra": "acolher",
+      "tempo": 28.59
+    },
+    {
+      "palavra": "as",
+      "tempo": 29.07
+    },
+    {
+      "palavra": "crianças",
+      "tempo": 29.23
+    },
+    {
+      "palavra": "e",
+      "tempo": 29.83
+    },
+    {
+      "palavra": "tornar",
+      "tempo": 29.95
+    },
+    {
+      "palavra": "cada",
+      "tempo": 30.43
+    },
+    {
+      "palavra": "momento",
+      "tempo": 30.75
+    },
+    {
+      "palavra": "da",
+      "tempo": 31.15
+    },
+    {
+      "palavra": "infância",
+      "tempo": 31.35
+    },
+    {
+      "palavra": "ainda",
+      "tempo": 31.87
+    },
+    {
+      "palavra": "mais",
+      "tempo": 32.43
+    },
+    {
+      "palavra": "especial.",
+      "tempo": 32.75
+    },
+    {
+      "palavra": "Aqui,",
+      "tempo": 36.43
+    },
+    {
+      "palavra": "brincar",
+      "tempo": 37.03
+    },
+    {
+      "palavra": "é",
+      "tempo": 37.43
+    },
+    {
+      "palavra": "descobrir,",
+      "tempo": 37.59
+    },
+    {
+      "palavra": "compartilhar",
+      "tempo": 38.35
+    },
+    {
+      "palavra": "sorrisos,",
+      "tempo": 38.99
+    },
+    {
+      "palavra": "fazer",
+      "tempo": 39.82
+    },
+    {
+      "palavra": "novas",
+      "tempo": 40.11
+    },
+    {
+      "palavra": "amizades",
+      "tempo": 40.51
+    },
+    {
+      "palavra": "e",
+      "tempo": 41.15
+    },
+    {
+      "palavra": "viver",
+      "tempo": 41.27
+    },
+    {
+      "palavra": "momentos",
+      "tempo": 41.75
+    },
+    {
+      "palavra": "cheios",
+      "tempo": 42.19
+    },
+    {
+      "palavra": "de",
+      "tempo": 42.55
+    },
+    {
+      "palavra": "alegria.",
+      "tempo": 42.67
+    },
+    {
+      "palavra": "Porque",
+      "tempo": 47.63
+    },
+    {
+      "palavra": "a",
+      "tempo": 47.87
+    },
+    {
+      "palavra": "infância",
+      "tempo": 47.95
+    },
+    {
+      "palavra": "é",
+      "tempo": 48.67
+    },
+    {
+      "palavra": "feita",
+      "tempo": 48.83
+    },
+    {
+      "palavra": "de",
+      "tempo": 49.07
+    },
+    {
+      "palavra": "pequenas",
+      "tempo": 49.31
+    },
+    {
+      "palavra": "experiências",
+      "tempo": 49.79
+    },
+    {
+      "palavra": "que",
+      "tempo": 50.67
+    },
+    {
+      "palavra": "se",
+      "tempo": 50.83
+    },
+    {
+      "palavra": "transformam",
+      "tempo": 51.19
+    },
+    {
+      "palavra": "em",
+      "tempo": 51.63
+    },
+    {
+      "palavra": "grandes",
+      "tempo": 51.87
+    },
+    {
+      "palavra": "memórias.",
+      "tempo": 52.35
+    },
+    {
+      "palavra": "E",
+      "tempo": 57.83
+    },
+    {
+      "palavra": "enquanto",
+      "tempo": 57.92
+    },
+    {
+      "palavra": "seu",
+      "tempo": 58.32
+    },
+    {
+      "palavra": "filho",
+      "tempo": 58.56
+    },
+    {
+      "palavra": "se",
+      "tempo": 58.8
+    },
+    {
+      "palavra": "diverte,",
+      "tempo": 59.0
+    },
+    {
+      "palavra": "você",
+      "tempo": 59.68
+    },
+    {
+      "palavra": "pode",
+      "tempo": 59.92
+    },
+    {
+      "palavra": "cuidar",
+      "tempo": 60.12
+    },
+    {
+      "palavra": "dos",
+      "tempo": 60.48
+    },
+    {
+      "palavra": "seus",
+      "tempo": 60.6
+    },
+    {
+      "palavra": "compromissos",
+      "tempo": 60.8
+    },
+    {
+      "palavra": "com",
+      "tempo": 61.52
+    },
+    {
+      "palavra": "mais",
+      "tempo": 61.68
+    },
+    {
+      "palavra": "tranquilidade.",
+      "tempo": 62.0
+    },
+    {
+      "palavra": "Que",
+      "tempo": 67.03
+    },
+    {
+      "palavra": "tal",
+      "tempo": 67.12
+    },
+    {
+      "palavra": "conhecer",
+      "tempo": 67.36
+    },
+    {
+      "palavra": "de",
+      "tempo": 67.76
+    },
+    {
+      "palavra": "perto",
+      "tempo": 67.92
+    },
+    {
+      "palavra": "tudo",
+      "tempo": 68.32
+    },
+    {
+      "palavra": "isso?",
+      "tempo": 68.64
+    },
+    {
+      "palavra": "Clique",
+      "tempo": 69.12
+    },
+    {
+      "palavra": "em",
+      "tempo": 69.4
+    },
+    {
+      "palavra": "Enviar",
+      "tempo": 69.52
+    },
+    {
+      "palavra": "mensagem,",
+      "tempo": 70.24
+    },
+    {
+      "palavra": "converse",
+      "tempo": 70.8
+    },
+    {
+      "palavra": "com",
+      "tempo": 71.24
+    },
+    {
+      "palavra": "nossa",
+      "tempo": 71.36
+    },
+    {
+      "palavra": "equipe",
+      "tempo": 71.6
+    },
+    {
+      "palavra": "pelo",
+      "tempo": 71.92
+    },
+    {
+      "palavra": "WhatsApp",
+      "tempo": 72.16
+    },
+    {
+      "palavra": "e",
+      "tempo": 72.88
+    },
+    {
+      "palavra": "agende",
+      "tempo": 72.96
+    },
+    {
+      "palavra": "sua",
+      "tempo": 73.4
+    },
+    {
+      "palavra": "visita.",
+      "tempo": 73.6
+    },
+    {
+      "palavra": "Hotelzinho",
+      "tempo": 76.23
+    },
+    {
+      "palavra": "Espaço",
+      "tempo": 77.03
+    },
+    {
+      "palavra": "Kid",
+      "tempo": 77.51
+    },
+    {
+      "palavra": "Mais.",
+      "tempo": 77.83
+    },
+    {
+      "palavra": "Mais",
+      "tempo": 78.67
+    },
+    {
+      "palavra": "tranquilidade",
+      "tempo": 78.79
+    },
+    {
+      "palavra": "para",
+      "tempo": 79.51
+    },
+    {
+      "palavra": "os",
+      "tempo": 79.67
+    },
+    {
+      "palavra": "pais.",
+      "tempo": 79.83
+    },
+    {
+      "palavra": "Mais",
+      "tempo": 80.47
+    },
+    {
+      "palavra": "alegria",
+      "tempo": 80.71
+    },
+    {
+      "palavra": "para",
+      "tempo": 81.27
+    },
+    {
+      "palavra": "as",
+      "tempo": 81.43
+    },
+    {
+      "palavra": "crianças!",
+      "tempo": 81.59
+    }
+  ],
+  "sfx": [
+    {
+      "tempo": 0.02,
+      "tipo": "whoosh",
+      "volume": 0.5
+    },
+    {
+      "tempo": 0.05,
+      "tipo": "pop",
+      "volume": 0.5
+    },
+    {
+      "tempo": 0.3,
+      "tipo": "pop",
+      "volume": 0.5
+    },
+    {
+      "tempo": 0.62,
+      "tipo": "whoosh",
+      "volume": 0.25
+    },
+    {
+      "tempo": 0.92,
+      "tipo": "pop",
+      "volume": 0.4
+    },
+    {
+      "tempo": 1.07,
+      "tipo": "pop",
+      "volume": 0.4
+    },
+    {
+      "tempo": 1.45,
+      "tipo": "tick",
+      "volume": 0.4
+    },
+    {
+      "tempo": 3.2,
+      "tipo": "whoosh",
+      "volume": 0.4
+    },
+    {
+      "tempo": 3.45,
+      "tipo": "brilho",
+      "volume": 0.4
+    },
+    {
+      "tempo": 4.32,
+      "tipo": "pop",
+      "volume": 0.28
+    },
+    {
+      "tempo": 4.57,
+      "tipo": "pop",
+      "volume": 0.28
+    },
+    {
+      "tempo": 4.82,
+      "tipo": "pop",
+      "volume": 0.28
+    },
+    {
+      "tempo": 6.9,
+      "tipo": "tick",
+      "volume": 0.4
+    },
+    {
+      "tempo": 8.08,
+      "tipo": "whoosh",
+      "volume": 0.5
+    },
+    {
+      "tempo": 8.7,
+      "tipo": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "tempo": 9.6,
+      "tipo": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "tempo": 10.0,
+      "tipo": "tick",
+      "volume": 0.35
+    },
+    {
+      "tempo": 10.35,
+      "tipo": "tick",
+      "volume": 0.35
+    },
+    {
+      "tempo": 10.2,
+      "tipo": "pop",
+      "volume": 0.3
+    },
+    {
+      "tempo": 10.8,
+      "tipo": "pop",
+      "volume": 0.45
+    },
+    {
+      "tempo": 13.4,
+      "tipo": "whoosh",
+      "volume": 0.4
+    },
+    {
+      "tempo": 13.95,
+      "tipo": "brilho",
+      "volume": 0.4
+    },
+    {
+      "tempo": 14.42,
+      "tipo": "pop",
+      "volume": 0.45
+    },
+    {
+      "tempo": 15.2,
+      "tipo": "pop",
+      "volume": 0.3
+    },
+    {
+      "tempo": 15.72,
+      "tipo": "pop",
+      "volume": 0.3
+    },
+    {
+      "tempo": 16.95,
+      "tipo": "brilho",
+      "volume": 0.35
+    },
+    {
+      "tempo": 19.08,
+      "tipo": "whoosh",
+      "volume": 0.5
+    },
+    {
+      "tempo": 19.45,
+      "tipo": "whoosh",
+      "volume": 0.3
+    },
+    {
+      "tempo": 20.32,
+      "tipo": "destaque",
+      "volume": 0.5
+    },
+    {
+      "tempo": 20.6,
+      "tipo": "brilho",
+      "volume": 0.35
+    },
+    {
+      "tempo": 20.82,
+      "tipo": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "tempo": 21.02,
+      "tipo": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "tempo": 21.77,
+      "tipo": "pop",
+      "volume": 0.4
+    },
+    {
+      "tempo": 23.17,
+      "tipo": "pop",
+      "volume": 0.5
+    },
+    {
+      "tempo": 26.08,
+      "tipo": "whoosh",
+      "volume": 0.45
+    },
+    {
+      "tempo": 26.55,
+      "tipo": "whoosh",
+      "volume": 0.25
+    },
+    {
+      "tempo": 26.97,
+      "tipo": "pop",
+      "volume": 0.35
+    },
+    {
+      "tempo": 27.42,
+      "tipo": "pop",
+      "volume": 0.35
+    },
+    {
+      "tempo": 28.62,
+      "tipo": "pop",
+      "volume": 0.5
+    },
+    {
+      "tempo": 29.3,
+      "tipo": "brilho",
+      "volume": 0.3
+    },
+    {
+      "tempo": 30.42,
+      "tipo": "pop",
+      "volume": 0.45
+    },
+    {
+      "tempo": 32.02,
+      "tipo": "pop",
+      "volume": 0.45
+    },
+    {
+      "tempo": 35.28,
+      "tipo": "whoosh",
+      "volume": 0.5
+    },
+    {
+      "tempo": 36.0,
+      "tipo": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "tempo": 36.24,
+      "tipo": "whoosh",
+      "volume": 0.3
+    },
+    {
+      "tempo": 37.45,
+      "tipo": "whoosh",
+      "volume": 0.3
+    },
+    {
+      "tempo": 37.67,
+      "tipo": "pop",
+      "volume": 0.4
+    },
+    {
+      "tempo": 37.78,
+      "tipo": "brilho",
+      "volume": 0.4
+    },
+    {
+      "tempo": 40.25,
+      "tipo": "whoosh",
+      "volume": 0.25
+    },
+    {
+      "tempo": 40.55,
+      "tipo": "whoosh",
+      "volume": 0.3
+    },
+    {
+      "tempo": 40.9,
+      "tipo": "tick",
+      "volume": 0.35
+    },
+    {
+      "tempo": 41.12,
+      "tipo": "pop",
+      "volume": 0.45
+    },
+    {
+      "tempo": 42.67,
+      "tipo": "pop",
+      "volume": 0.45
+    },
+    {
+      "tempo": 42.92,
+      "tipo": "confete",
+      "volume": 0.5
+    },
+    {
+      "tempo": 46.28,
+      "tipo": "whoosh",
+      "volume": 0.25
+    },
+    {
+      "tempo": 46.8,
+      "tipo": "whoosh",
+      "volume": 0.2
+    },
+    {
+      "tempo": 49.1,
+      "tipo": "brilho",
+      "volume": 0.25
+    },
+    {
+      "tempo": 51.65,
+      "tipo": "pop",
+      "volume": 0.25
+    },
+    {
+      "tempo": 51.87,
+      "tipo": "destaque",
+      "volume": 0.45
+    },
+    {
+      "tempo": 52.22,
+      "tipo": "pop",
+      "volume": 0.4
+    },
+    {
+      "tempo": 56.68,
+      "tipo": "whoosh",
+      "volume": 0.4
+    },
+    {
+      "tempo": 57.3,
+      "tipo": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "tempo": 57.77,
+      "tipo": "pop",
+      "volume": 0.35
+    },
+    {
+      "tempo": 58.02,
+      "tipo": "pop",
+      "volume": 0.4
+    },
+    {
+      "tempo": 58.42,
+      "tipo": "pop",
+      "volume": 0.25
+    },
+    {
+      "tempo": 61.75,
+      "tipo": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "tempo": 61.97,
+      "tipo": "pop",
+      "volume": 0.45
+    },
+    {
+      "tempo": 62.52,
+      "tipo": "pop",
+      "volume": 0.25
+    },
+    {
+      "tempo": 66.08,
+      "tipo": "whoosh",
+      "volume": 0.55
+    },
+    {
+      "tempo": 66.57,
+      "tipo": "pop",
+      "volume": 0.35
+    },
+    {
+      "tempo": 66.67,
+      "tipo": "pop",
+      "volume": 0.35
+    },
+    {
+      "tempo": 66.77,
+      "tipo": "pop",
+      "volume": 0.35
+    },
+    {
+      "tempo": 66.92,
+      "tipo": "whoosh",
+      "volume": 0.3
+    },
+    {
+      "tempo": 67.22,
+      "tipo": "pop",
+      "volume": 0.55
+    },
+    {
+      "tempo": 69.12,
+      "tipo": "pop",
+      "volume": 0.4
+    },
+    {
+      "tempo": 69.32,
+      "tipo": "tick",
+      "volume": 0.35
+    },
+    {
+      "tempo": 70.77,
+      "tipo": "whoosh",
+      "volume": 0.4
+    },
+    {
+      "tempo": 72.3,
+      "tipo": "tick",
+      "volume": 0.4
+    },
+    {
+      "tempo": 72.96,
+      "tipo": "destaque",
+      "volume": 0.45
+    },
+    {
+      "tempo": 75.48,
+      "tipo": "whoosh",
+      "volume": 0.5
+    },
+    {
+      "tempo": 76.02,
+      "tipo": "destaque",
+      "volume": 0.5
+    },
+    {
+      "tempo": 76.27,
+      "tipo": "pop",
+      "volume": 0.35
+    },
+    {
+      "tempo": 76.42,
+      "tipo": "brilho",
+      "volume": 0.35
+    },
+    {
+      "tempo": 76.62,
+      "tipo": "pop",
+      "volume": 0.35
+    },
+    {
+      "tempo": 78.67,
+      "tipo": "pop",
+      "volume": 0.35
+    },
+    {
+      "tempo": 80.47,
+      "tipo": "pop",
+      "volume": 0.35
+    },
+    {
+      "tempo": 82.32,
+      "tipo": "brilho",
+      "volume": 0.45
+    },
+    {
+      "tempo": 82.62,
+      "tipo": "tick",
+      "volume": 0.4
+    }
+  ],
+  "trilha": {
+    "arquivo": "assets/audio/trilha-kidmais.wav",
+    "bpm": 96,
+    "secoes": [
+      {
+        "inicio": 0.0,
+        "fim": 8.4,
+        "clima": "dinamico"
+      },
+      {
+        "inicio": 8.4,
+        "fim": 19.4,
+        "clima": "leve"
+      },
+      {
+        "inicio": 19.4,
+        "fim": 35.6,
+        "clima": "alegre"
+      },
+      {
+        "inicio": 35.6,
+        "fim": 46.6,
+        "clima": "alegre_cheio"
+      },
+      {
+        "inicio": 46.6,
+        "fim": 57.0,
+        "clima": "delicado"
+      },
+      {
+        "inicio": 57.0,
+        "fim": 66.4,
+        "clima": "acolhedor"
+      },
+      {
+        "inicio": 66.4,
+        "fim": 85.0,
+        "clima": "comercial"
+      }
+    ],
+    "ducking_db": -9
+  },
+  "transicoes": [
+    {
+      "tempo": 8.4,
+      "forma": "circulo"
+    },
+    {
+      "tempo": 19.4,
+      "forma": "diagonal"
+    },
+    {
+      "tempo": 26.4,
+      "forma": "bolhas"
+    },
+    {
+      "tempo": 35.6,
+      "forma": "onda"
+    },
+    {
+      "tempo": 46.6,
+      "forma": "suave"
+    },
+    {
+      "tempo": 57.0,
+      "forma": "circulo"
+    },
+    {
+      "tempo": 66.4,
+      "forma": "diagonal"
+    },
+    {
+      "tempo": 75.8,
+      "forma": "onda"
+    }
+  ]
+}

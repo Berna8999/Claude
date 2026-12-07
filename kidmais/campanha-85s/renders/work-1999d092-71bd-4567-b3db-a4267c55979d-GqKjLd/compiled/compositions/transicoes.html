@@ -1,0 +1,64 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .tr { position: absolute; }
+    .tr-circ { left: -610px; top: -250px; width: 2300px; height: 2300px; border-radius: 50%; }
+    .tr-diag { left: -300px; top: -200px; width: 1680px; height: 2320px; }
+    .tr-bub { position: absolute; width: 1100px; height: 1100px; border-radius: 50%; }
+    .tr-wave { left: 0; top: 0; width: 1080px; height: 2600px; }
+    .tr-soft { inset: 0; background: #c9f1ff; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="transicoes" data-width="1080" data-height="1920">
+    <!-- 8,4 círculo amarelo -->
+    <div data-layout-allow-overflow class="tr tr-circ" id="tr1" style="background:#ffc61a"></div>
+    <!-- 19,4 diagonal turquesa -->
+    <div data-layout-allow-overflow class="tr tr-diag" id="tr2" style="background:#13a5c4"></div>
+    <!-- 26,4 bolhas -->
+    <div id="tr3" data-layout-allow-overflow>
+      <div class="tr-bub" id="tr3a" style="left:-300px;top:-200px;background:#ff7eb6"></div>
+      <div class="tr-bub" id="tr3b" style="left:380px;top:120px;background:#9b6bff"></div>
+      <div class="tr-bub" id="tr3c" style="left:-260px;top:700px;background:#ffc61a"></div>
+      <div class="tr-bub" id="tr3d" style="left:400px;top:1000px;background:#13a5c4"></div>
+      <div class="tr-bub" id="tr3e" style="left:-50px;top:1350px;background:#ff7eb6"></div>
+    </div>
+    <!-- 35,6 onda amarela -->
+    <svg data-layout-allow-overflow class="tr tr-wave" id="tr4" viewBox="0 0 1080 2600" preserveAspectRatio="none"><path d="M0 200 Q270 60 540 200 T1080 200 V2400 Q810 2540 540 2400 T0 2400Z" fill="#ffc61a"/></svg>
+    <!-- 46,6 suave -->
+    <div data-layout-allow-overflow class="tr tr-soft" id="tr5"></div>
+    <!-- 57,0 círculo turquesa -->
+    <div data-layout-allow-overflow class="tr tr-circ" id="tr6" style="background:#13a5c4"></div>
+    <!-- 66,4 diagonal turquesa escuro -->
+    <div data-layout-allow-overflow class="tr tr-diag" id="tr7" style="background:#0b7f99"></div>
+    <!-- 75,8 onda céu -->
+    <svg data-layout-allow-overflow class="tr tr-wave" id="tr8" viewBox="0 0 1080 2600" preserveAspectRatio="none"><path d="M0 200 Q270 60 540 200 T1080 200 V2400 Q810 2540 540 2400 T0 2400Z" fill="#c9f1ff"/></svg>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = 0.32, OUT = 0.38;
+    // círculo: cresce do centro e encolhe para o centro
+    [["#tr1", 8.4], ["#tr6", 57.0]].forEach(([id, t]) => {
+      tl.fromTo(id, { scale: 0 }, { scale: 1, duration: IN, ease: "power3.in" }, t - IN);
+      tl.to(id, { scale: 0, duration: OUT, ease: "power3.out" }, t);
+    });
+    // diagonal: entra pela esquerda e sai pela direita
+    [["#tr2", 19.4], ["#tr7", 66.4]].forEach(([id, t]) => {
+      tl.fromTo(id, { x: -1900, skewX: -20 }, { x: 0, skewX: -20, duration: IN, ease: "power3.in" }, t - IN);
+      tl.to(id, { x: 1900, duration: OUT, ease: "power3.out" }, t);
+    });
+    // bolhas: crescem em sequência e somem
+    ["#tr3a", "#tr3b", "#tr3c", "#tr3d", "#tr3e"].forEach((id, i) => {
+      tl.fromTo(id, { scale: 0 }, { scale: 1, duration: IN - 0.08, ease: "back.out(1.2)" }, 26.4 - IN + i * 0.02);
+      tl.to(id, { scale: 0, duration: OUT - 0.08, ease: "power2.in" }, 26.4 + i * 0.02);
+    });
+    // onda: sobe de baixo e continua subindo
+    [["#tr4", 35.6], ["#tr8", 75.8]].forEach(([id, t]) => {
+      tl.fromTo(id, { y: 2000 }, { y: -340, duration: IN, ease: "power2.in" }, t - IN);
+      tl.to(id, { y: -2700, duration: OUT, ease: "power2.out" }, t);
+    });
+    // suave: véu de céu
+    tl.fromTo("#tr5", { opacity: 0 }, { opacity: 1, duration: IN + 0.1, ease: "sine.in" }, 46.6 - IN - 0.1);
+    tl.to("#tr5", { opacity: 0, duration: OUT + 0.2, ease: "sine.out" }, 46.6);
+    tl.set({}, {}, 85);
+    window.__timelines["transicoes"] = tl;
+  </script>
+</template>

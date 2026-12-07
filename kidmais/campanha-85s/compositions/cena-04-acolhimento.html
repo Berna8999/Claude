@@ -1,0 +1,68 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Fredoka", sans-serif; }
+    .c4-st { position: absolute; left: 0; right: 0; text-align: center; }
+    .c4-st .km-tag { font-size: 84px; }
+    #c4-st1 { top: 310px; } #c4-st2 { top: 450px; } #c4-st3 { top: 590px; }
+    .c4-ph { position: absolute; }
+    #c4-arch { left: 60px; top: 740px; width: 450px; height: 580px; }
+    #c4-blob { left: 560px; top: 780px; width: 460px; height: 480px; }
+    #c4-circ { left: 340px; top: 1250px; width: 400px; height: 400px; }
+    #c4-heart { position: absolute; left: 420px; top: 1110px; width: 240px; height: 220px; }
+    .c4-star { position: absolute; width: 90px; height: 90px; }
+  </style>
+  <div id="root" data-composition-id="c4" data-width="1080" data-height="1920">
+    <!-- arco -->
+    <svg class="c4-ph" id="c4-arch" viewBox="0 0 450 580" data-layout-allow-overflow>
+      <defs><clipPath id="c4-clip1"><path id="c4-m1" d="M20 560 V225 A205 205 0 0 1 430 225 V560 Z"/></clipPath></defs>
+      <g clip-path="url(#c4-clip1)"><image id="c4-i1" href="assets/fotos/foto-06-amigas-textura.jpg" x="0" y="-210" width="450" height="1000" preserveAspectRatio="xMidYMid slice"/></g>
+      <path d="M20 560 V225 A205 205 0 0 1 430 225 V560 Z" fill="none" stroke="#fff" stroke-width="16"/>
+    </svg>
+    <!-- bolha -->
+    <svg class="c4-ph" id="c4-blob" viewBox="0 0 460 480" data-layout-allow-overflow>
+      <defs><clipPath id="c4-clip2"><path d="M230 20 C360 14 448 110 440 250 C432 390 340 470 220 462 C96 454 14 360 22 230 C30 100 110 26 230 20Z"/></clipPath></defs>
+      <g clip-path="url(#c4-clip2)"><image id="c4-i2" href="assets/fotos/foto-05-roda-textura.jpg" x="0" y="-270" width="460" height="1022" preserveAspectRatio="xMidYMid slice"/></g>
+      <path d="M230 20 C360 14 448 110 440 250 C432 390 340 470 220 462 C96 454 14 360 22 230 C30 100 110 26 230 20Z" fill="none" stroke="#fff" stroke-width="16"/>
+    </svg>
+    <!-- círculo -->
+    <svg class="c4-ph" id="c4-circ" viewBox="0 0 400 400" data-layout-allow-overflow>
+      <defs><clipPath id="c4-clip3"><circle cx="200" cy="200" r="186"/></clipPath></defs>
+      <g clip-path="url(#c4-clip3)"><image id="c4-i3" href="assets/fotos/foto-07-engatinhando.jpg" x="0" y="-240" width="400" height="889" preserveAspectRatio="xMidYMid slice"/></g>
+      <circle cx="200" cy="200" r="186" fill="none" stroke="#fff" stroke-width="16"/>
+    </svg>
+    <!-- coração e estrelas desenhados à mão -->
+    <svg id="c4-heart" viewBox="0 0 120 110" data-layout-allow-overflow>
+      <path id="c4-hp" d="M60 100 C20 74 4 50 10 30 C16 10 44 6 60 28 C76 6 104 10 110 30 C116 50 100 74 60 100Z" fill="none" stroke="#ff7eb6" stroke-width="9" stroke-linecap="round" stroke-dasharray="340" stroke-dashoffset="340"/>
+    </svg>
+    <svg class="c4-star" id="c4-sa" style="left:470px;top:700px" viewBox="0 0 50 50"><path class="c4-sp" d="M25 4 L31 19 L47 20 L34 30 L39 46 L25 37 L11 46 L16 30 L3 20 L19 19Z" fill="none" stroke="#ffc61a" stroke-width="5" stroke-linejoin="round" stroke-dasharray="170" stroke-dashoffset="170"/></svg>
+    <svg class="c4-star" id="c4-sb" style="left:900px;top:1260px" viewBox="0 0 50 50"><path class="c4-sp" d="M25 4 L31 19 L47 20 L34 30 L39 46 L25 37 L11 46 L16 30 L3 20 L19 19Z" fill="none" stroke="#9b6bff" stroke-width="5" stroke-linejoin="round" stroke-dasharray="170" stroke-dashoffset="170"/></svg>
+    <svg class="c4-star" id="c4-sc" style="left:110px;top:1360px" viewBox="0 0 50 50"><path class="c4-sp" d="M25 4 L31 19 L47 20 L34 30 L39 46 L25 37 L11 46 L16 30 L3 20 L19 19Z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-dasharray="170" stroke-dashoffset="170"/></svg>
+
+    <div class="c4-st" id="c4-st1"><span class="km-tag amarelo" id="c4-k1">ACOLHIMENTO</span></div>
+    <div class="c4-st" id="c4-st2"><span class="km-tag rosa" id="c4-k2">CARINHO</span></div>
+    <div class="c4-st" id="c4-st3"><span class="km-tag roxo" id="c4-k3">CUIDADO</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // fotos entram com máscaras (arco sobe, bolha cresce, círculo abre)
+    tl.fromTo("#c4-arch", { y: 700, rotation: -12 }, { y: 0, rotation: -3, duration: 0.8, ease: "power4.out" }, 0.15);
+    tl.fromTo("#c4-i1", { scale: 1.25, svgOrigin: "225 290" }, { scale: 1.02, svgOrigin: "225 290", duration: 9, ease: "sine.out" }, 0.15);
+    tl.fromTo("#c4-blob", { scale: 0, rotation: 40 }, { scale: 1, rotation: 3, duration: 0.8, ease: "back.out(1.6)" }, 0.55);
+    tl.fromTo("#c4-i2", { scale: 1.25, svgOrigin: "230 240" }, { scale: 1.02, svgOrigin: "230 240", duration: 8.6, ease: "sine.out" }, 0.55);
+    tl.fromTo("#c4-circ", { scale: 0 }, { scale: 1, duration: 0.7, ease: "back.out(2)" }, 1.0);
+    tl.fromTo("#c4-i3", { scale: 1.3, svgOrigin: "200 200" }, { scale: 1.04, svgOrigin: "200 200", duration: 8, ease: "sine.out" }, 1.0);
+    // adesivos empilhados (fala "acolher" 2,19 · "momento" 4,35 · "especial" 6,35)
+    tl.fromTo("#c4-k1", { scale: 3, rotation: -20, opacity: 0 }, { scale: 1, rotation: -4, opacity: 1, duration: 0.45, ease: "back.out(1.8)" }, 2.2);
+    tl.fromTo("#c4-k2", { scale: 3, rotation: 20, opacity: 0 }, { scale: 1, rotation: 3, opacity: 1, duration: 0.45, ease: "back.out(1.8)" }, 4.0);
+    tl.fromTo("#c4-k3", { scale: 3, rotation: -16, opacity: 0 }, { scale: 1, rotation: -2, opacity: 1, duration: 0.45, ease: "back.out(1.8)" }, 5.6);
+    // traços à mão tocando as molduras
+    tl.fromTo("#c4-hp", { strokeDashoffset: 340 }, { strokeDashoffset: 0, duration: 1.1, ease: "power2.inOut" }, 2.9);
+    tl.fromTo("#c4-heart", { scale: 1 }, { scale: 1.12, duration: 0.35, yoyo: true, repeat: 5, ease: "sine.inOut" }, 4.1);
+    tl.fromTo(".c4-sp", { strokeDashoffset: 170 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.out", stagger: 0.5 }, 3.6);
+    // respiração suave da colagem
+    tl.to("#c4-arch", { y: -14, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 4 }, 1.2);
+    tl.to("#c4-blob", { y: 14, duration: 1.5, ease: "sine.inOut", yoyo: true, repeat: 4 }, 1.4);
+    tl.to(["#c4-k1", "#c4-k2", "#c4-k3"], { y: -6, duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 1, stagger: 0.2 }, 6.6);
+    window.__timelines["c4"] = tl;
+  </script>
+</template>

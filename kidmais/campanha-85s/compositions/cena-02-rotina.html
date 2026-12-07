@@ -1,0 +1,99 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Fredoka", sans-serif; }
+    #c2-bg { position: absolute; inset: 0; background: #13a5c4; }
+    #c2-stripes { position: absolute; left: -400px; top: -400px; width: 1880px; height: 2720px;
+      background: repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 60px, rgba(255,255,255,0) 60px 140px); }
+    .c2-row { position: absolute; left: 0; right: 0; text-align: center; }
+    .c2-row .km-big { display: inline-flex; align-items: center; gap: 26px; }
+    .c2-ico { width: 110px; height: 110px; flex: none; }
+    #c2-r1 { top: 320px; } #c2-r1 .km-big { font-size: 110px; }
+    #c2-r2 { top: 490px; } #c2-r2 .km-big { font-size: 100px; }
+    #c2-r3 { top: 660px; } #c2-r3 .km-big { font-size: 88px; display: block; }
+    #c2-r4 { top: 770px; } #c2-r4 .km-big { font-size: 96px; display: block; }
+    #c2-clock { position: absolute; left: 380px; top: 1280px; width: 320px; height: 320px; }
+    #c2-loop { position: absolute; left: 320px; top: 1220px; width: 440px; height: 440px; }
+    #c2-photo { position: absolute; left: 230px; top: 620px; width: 620px; height: 620px; }
+    #c2-t1 { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font-size: 96px; }
+    #c2-t2 { position: absolute; left: 0; right: 0; top: 420px; text-align: center; font-size: 92px; }
+    .c2-heart { position: absolute; width: 96px; height: 86px; }
+    .c2-spark { position: absolute; width: 60px; height: 60px; }
+  </style>
+  <div id="root" data-composition-id="c2" data-width="1080" data-height="1920">
+    <div id="c2-bg"><div id="c2-stripes"></div></div>
+
+    <!-- relógio grande + setas em loop -->
+    <svg id="c2-loop" viewBox="0 0 220 220">
+      <path d="M110 18 A92 92 0 0 1 200 96" fill="none" stroke="#ffc61a" stroke-width="10" stroke-linecap="round"/>
+      <path d="M192 78 L202 100 L180 98 Z" fill="#ffc61a"/>
+      <path d="M110 202 A92 92 0 0 1 20 124" fill="none" stroke="#ffc61a" stroke-width="10" stroke-linecap="round"/>
+      <path d="M28 142 L18 120 L40 122 Z" fill="#ffc61a"/>
+    </svg>
+    <svg id="c2-clock" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="44" fill="#fff" stroke="#0a4f61" stroke-width="5"/>
+      <g stroke="#0a4f61" stroke-width="3.5" stroke-linecap="round"><line x1="50" y1="12" x2="50" y2="18"/><line x1="88" y1="50" x2="82" y2="50"/><line x1="50" y1="88" x2="50" y2="82"/><line x1="12" y1="50" x2="18" y2="50"/></g>
+      <line id="c2-hh" x1="50" y1="50" x2="50" y2="30" stroke="#ff7eb6" stroke-width="6" stroke-linecap="round"/>
+      <line id="c2-mh" x1="50" y1="50" x2="74" y2="50" stroke="#0b7f99" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="50" cy="50" r="5" fill="#0a4f61"/>
+    </svg>
+
+    <div class="c2-row" id="c2-r1"><div class="km-big" id="c2-w1">
+      <svg class="c2-ico" viewBox="0 0 100 100"><rect x="10" y="30" width="80" height="58" rx="12" fill="#ffc61a" stroke="#0a4f61" stroke-width="6"/><path d="M36 30 V20 Q36 14 42 14 H58 Q64 14 64 20 V30" fill="none" stroke="#0a4f61" stroke-width="6"/><line x1="10" y1="54" x2="90" y2="54" stroke="#0a4f61" stroke-width="6"/><rect x="44" y="48" width="12" height="12" rx="3" fill="#fff" stroke="#0a4f61" stroke-width="4"/></svg>
+      Trabalho.</div></div>
+    <div class="c2-row" id="c2-r2"><div class="km-big" id="c2-w2">Compromissos.
+      <svg class="c2-ico" viewBox="0 0 90 100"><rect x="6" y="14" width="78" height="80" rx="12" fill="#fff" stroke="#0a4f61" stroke-width="6"/><rect x="6" y="14" width="78" height="24" rx="10" fill="#ff7eb6" stroke="#0a4f61" stroke-width="6"/><line x1="26" y1="6" x2="26" y2="22" stroke="#0a4f61" stroke-width="6" stroke-linecap="round"/><line x1="64" y1="6" x2="64" y2="22" stroke="#0a4f61" stroke-width="6" stroke-linecap="round"/>
+        <path id="c2-ck1" d="M18 62 L26 70 L38 54" fill="none" stroke="#0f7a3d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40" stroke-dashoffset="40"/>
+        <path id="c2-ck2" d="M50 62 L58 70 L72 54" fill="none" stroke="#0f7a3d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40" stroke-dashoffset="40"/></svg>
+      </div></div>
+    <div class="c2-row" id="c2-r3"><div class="km-big" id="c2-w3">Uma rotina</div></div>
+    <div class="c2-row" id="c2-r4"><div class="km-big" id="c2-w4"><span class="km-pill">que não para.</span></div></div>
+
+    <!-- foto em círculo (nasce do relógio) -->
+    <svg id="c2-photo" viewBox="0 0 620 620" data-layout-allow-overflow>
+      <defs><clipPath id="c2-clip"><circle cx="310" cy="310" r="290"/></clipPath></defs>
+      <g clip-path="url(#c2-clip)"><image id="c2-img" href="assets/fotos/foto-02-mesa-amarela.jpg" x="0" y="-60" width="620" height="827" preserveAspectRatio="xMidYMid slice"/></g>
+      <circle cx="310" cy="310" r="290" fill="none" stroke="#fff" stroke-width="18"/>
+    </svg>
+    <svg class="c2-heart" id="c2-h1" style="left:170px;top:700px" viewBox="0 0 100 90"><path d="M50 86 C10 58 0 36 8 20 C18 0 42 2 50 20 C58 2 82 0 92 20 C100 36 90 58 50 86Z" fill="#ff7eb6" stroke="#fff" stroke-width="6"/></svg>
+    <svg class="c2-heart" id="c2-h2" style="left:830px;top:760px;width:80px;height:72px" viewBox="0 0 100 90"><path d="M50 86 C10 58 0 36 8 20 C18 0 42 2 50 20 C58 2 82 0 92 20 C100 36 90 58 50 86Z" fill="#ffc61a" stroke="#fff" stroke-width="6"/></svg>
+    <svg class="c2-heart" id="c2-h3" style="left:800px;top:1160px;width:88px;height:80px" viewBox="0 0 100 90"><path d="M50 86 C10 58 0 36 8 20 C18 0 42 2 50 20 C58 2 82 0 92 20 C100 36 90 58 50 86Z" fill="#9b6bff" stroke="#fff" stroke-width="6"/></svg>
+    <svg class="c2-spark" id="c2-s1" style="left:200px;top:1180px" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16Z" fill="#fff"/></svg>
+    <svg class="c2-spark" id="c2-s2" style="left:880px;top:620px" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16Z" fill="#ffc61a"/></svg>
+
+    <div id="c2-t1" class="km-big">Seu filho merece</div>
+    <div id="c2-t2" class="km-big"><span class="km-pill">carinho e atenção.</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#c2-stripes", { x: 0 }, { x: 200, duration: 11, ease: "none" }, 0);
+    // batida 1: Trabalho (entra da esquerda)
+    tl.fromTo("#c2-w1", { x: -1000, skewX: 18 }, { x: 0, skewX: 0, duration: 0.5, ease: "power4.out" }, 0.3);
+    // batida 2: Compromissos (entra da direita, checks marcando)
+    tl.fromTo("#c2-w2", { x: 1000, skewX: -18 }, { x: 0, skewX: 0, duration: 0.5, ease: "power4.out" }, 1.2);
+    tl.fromTo(["#c2-ck1", "#c2-ck2"], { strokeDashoffset: 40 }, { strokeDashoffset: 0, duration: 0.25, ease: "power2.out", stagger: 0.35 }, 1.6);
+    // batida 3: rotina (fala "rotina" 2,12 · "corrida" 2,92)
+    tl.fromTo("#c2-w3", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 2.05);
+    tl.fromTo("#c2-w4", { scale: 0, rotation: 10 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2.2)" }, 2.4);
+    tl.fromTo("#c2-clock", { scale: 0 }, { scale: 1, duration: 0.5, ease: "back.out(2)" }, 0.8);
+    tl.fromTo("#c2-loop", { scale: 0, rotation: 0 }, { scale: 1, rotation: 720, duration: 3.4, ease: "power1.in" }, 2.0);
+    tl.fromTo("#c2-mh", { rotation: 0, svgOrigin: "50 50" }, { rotation: 2160, svgOrigin: "50 50", duration: 5.3, ease: "power2.in" }, 0);
+    tl.fromTo("#c2-hh", { rotation: 0, svgOrigin: "50 50" }, { rotation: 360, svgOrigin: "50 50", duration: 5.3, ease: "power2.in" }, 0);
+    tl.to("#c2-clock", { rotation: -6, duration: 0.12, yoyo: true, repeat: 15, ease: "sine.inOut" }, 3.2);
+    // espiral: tudo é sugado para o relógio, que vira a moldura da foto
+    tl.to(["#c2-w1", "#c2-w2", "#c2-w3", "#c2-w4"], { x: 0, y: 700, scale: 0, opacity: 0, rotation: 200, duration: 0.5, ease: "power3.in", stagger: 0.05 }, 5.0);
+    tl.to("#c2-loop", { scale: 0, duration: 0.35, ease: "power2.in" }, 5.42);
+    tl.to("#c2-clock", { y: -500, scale: 1.9, opacity: 0, duration: 0.55, ease: "power3.inOut" }, 5.4);
+    tl.fromTo("#c2-photo", { y: 500, scale: 0.5, opacity: 0, rotation: -90 }, { y: 0, scale: 1, opacity: 1, rotation: 0, duration: 0.7, ease: "back.out(1.3)" }, 5.5);
+    tl.fromTo("#c2-img", { scale: 1.2, svgOrigin: "310 310" }, { scale: 1.02, svgOrigin: "310 310", duration: 5.5, ease: "sine.out" }, 5.5);
+    // fala "carinho" 6,04 · "atenção" 6,8 · "cuidado" 7,32 · "diferença" 8,6
+    tl.fromTo("#c2-t1", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 5.75);
+    tl.fromTo("#c2-t2", { scale: 0, rotation: -8 }, { scale: 1, rotation: 0, duration: 0.55, ease: "back.out(2.2)" }, 6.0);
+    tl.fromTo("#c2-h1", { scale: 0, y: 30 }, { scale: 1, y: -20, duration: 0.7, ease: "back.out(2)" }, 6.04);
+    tl.fromTo("#c2-h2", { scale: 0, y: 30 }, { scale: 1, y: -24, duration: 0.7, ease: "back.out(2)" }, 6.8);
+    tl.fromTo("#c2-h3", { scale: 0, y: 30 }, { scale: 1, y: -18, duration: 0.7, ease: "back.out(2)" }, 7.32);
+    tl.fromTo(["#c2-s1", "#c2-s2"], { scale: 0, rotation: 0 }, { scale: 1, rotation: 180, duration: 0.6, ease: "back.out(2)", stagger: 0.15 }, 8.55);
+    tl.to("#c2-t2", { scale: 1.08, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out" }, 8.6);
+    tl.to("#c2-photo", { y: -16, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 2 }, 6.4);
+    window.__timelines["c2"] = tl;
+  </script>
+</template>

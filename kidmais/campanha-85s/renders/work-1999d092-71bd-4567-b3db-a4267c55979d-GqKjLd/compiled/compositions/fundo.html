@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(180deg, #c9f1ff 0%, #a6e6f8 55%, #7fd6f2 100%); }
+    #f-dots { position: absolute; inset: -60px; background-image: radial-gradient(rgba(255,255,255,.55) 2.2px, transparent 2.6px); background-size: 46px 46px; opacity: .55; }
+    .f-cloud { position: absolute; background: #fff; border-radius: 999px; box-shadow: 0 16px 0 -6px rgba(10,90,110,.10); }
+    .f-cloud::before, .f-cloud::after { content: ""; position: absolute; background: #fff; border-radius: 50%; }
+    .f-cloud::before { width: 55%; height: 140%; left: 14%; top: -70%; }
+    .f-cloud::after { width: 40%; height: 110%; right: 14%; top: -45%; }
+    #f-c1 { width: 240px; height: 80px; left: -120px; top: 230px; opacity: .9; }
+    #f-c2 { width: 200px; height: 68px; right: -100px; top: 980px; opacity: .85; }
+    #f-c3 { width: 280px; height: 92px; left: -140px; top: 1560px; }
+    #f-c4 { width: 220px; height: 74px; right: -110px; top: 1780px; }
+  </style>
+  <div id="root" data-composition-id="fundo" data-width="1080" data-height="1920">
+    <div id="f-dots" data-layout-ignore></div>
+    <div class="f-cloud" id="f-c1" data-layout-ignore></div>
+    <div class="f-cloud" id="f-c2" data-layout-ignore></div>
+    <div class="f-cloud" id="f-c3" data-layout-ignore></div>
+    <div class="f-cloud" id="f-c4" data-layout-ignore></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#f-dots", { x: 0, y: 0 }, { x: 46, y: -92, duration: 85, ease: "none" }, 0);
+    tl.fromTo("#f-c1", { x: 0 }, { x: 110, duration: 85, ease: "none" }, 0);
+    tl.fromTo("#f-c2", { x: 0 }, { x: -90, duration: 85, ease: "none" }, 0);
+    tl.fromTo("#f-c3", { x: 0 }, { x: 120, duration: 85, ease: "none" }, 0);
+    tl.fromTo("#f-c4", { x: 0 }, { x: -80, duration: 85, ease: "none" }, 0);
+    window.__timelines["fundo"] = tl;
+  </script>
+</template>

@@ -5,13 +5,14 @@ Esta pasta é só do Kid+ Hotel Infantil (Hotelzinho Espaço Kid Mais). Nós som
 ## O cliente
 - Nome: Kid+ Hotel Infantil (Instagram: Hotelzinho Espaço Kid Mais). Na fala, "Kid Mais".
 - Instagram: ＠hotelzinhoespacokidmais
+- Cidade: Sertãozinho – SP.
 - O que é: hotelzinho infantil, um espaço onde os pais deixam os filhos para brincar e ser cuidados enquanto trabalham ou resolvem compromissos.
 - Público: os pais, principalmente mães que trabalham. A criança é o "hóspede", mas quem decide é o adulto, e o que ele compra é confiança.
 - Slogan que usamos: "Seu filho feliz. Você tranquila."
 - Conceito da marca: "hotel" para crianças. O logo tem uma mala com um ursinho, sol, nuvens, avião de papel e gizes de cera, e o "+" significa "mais cuidado, mais diversão".
 
 ### O que AINDA NÃO sabemos (perguntar antes de afirmar)
-Cidade e endereço, número do WhatsApp, horários, faixa etária, preços, se fazem pernoite ou festas, e os diferenciais reais. Não conseguimos ler o Instagram deles. Nunca invente esses dados. Os textos genéricos usados até agora ("Equipe atenciosa", "Ambiente seguro e limpinho", "atenção o tempo todo") ainda precisam ser confirmados pelo cliente.
+Endereço, número do WhatsApp, horários, faixa etária, preços, se fazem pernoite ou festas, e os diferenciais reais. Não conseguimos ler o Instagram deles. Nunca invente esses dados. Os textos genéricos usados até agora ("Equipe atenciosa", "Ambiente seguro e limpinho", "atenção o tempo todo") ainda precisam ser confirmados pelo cliente.
 
 ## Identidade visual
 Fonte: Fredoka (Google Fonts), pesos 500, 600 e 700.
@@ -27,6 +28,7 @@ Elementos já usados no vídeo: céu com nuvens, sol, cards turquesa com ícones
    - Post 3, "Ticket de reserva": fundo amarelo com raios, ingresso com Hóspede, Bagagem, Incluso, carimbo rosa "CHECK IN" e botão "Reserve pelo WhatsApp".
 3. Vídeo "Atividades – textura" (`kidmais/video-atividades/`): Reels 1080x1920, 32s, com vídeos reais das crianças na brincadeira sensorial em molduras brancas, títulos cinéticos e adesivos de palavras ("aperta", "espalha", "descobre!"). Locução Vitoria eleven_v4. Final: `kidmais/video-atividades/kidmais-atividades.mp4`.
 4. Vídeo "Túnel de aventura" (`kidmais/video-tunel/`): Reels 1080x1920, 26,5s. Roteiro de transformação ("No que uma mesa se transforma?" → túnel de aventura → passos 1-2-3 Entra/Atravessa/Sai sorrindo → tela dividida com "corpo, coragem, imaginação" → vídeo em círculo "Aqui, até a mesa vira diversão!" → "Vem brincar com a gente!" + WhatsApp). Vídeo em tela cheia com degradê de céu no topo. Final: `kidmais/video-tunel/kidmais-tunel.mp4`.
+5. Campanha de 85s para tráfego pago (`kidmais/campanha-85s/`): Reels/Stories/Meta Ads 1080x1920, 30fps, 9 cenas (gancho com "Em Sertãozinho?", rotina, marca, acolhimento, experiência, memórias, benefício, convite "AGENDE SUA VISITA!" com seta para o botão "Enviar mensagem" do anúncio, assinatura). Sub-composições HyperFrames em `compositions/`, legendas palavra a palavra (Scribe), trilha e efeitos gerados por `tools/build_audio.py`, SRT em `legendas.srt`. **As fotos em `assets/fotos/` são provisórias** (frames dos vídeos já enviados); trocar pelas fotos autorizadas do Instagram e renderizar de novo. Final: `kidmais/campanha-85s/renders/kidmais-campanha-85s.mp4`.
 
 ## Como produzimos
 - Posts: HTML + CSS renderizado em PNG com Playwright (viewport 1080x1350), uma seção por post.
@@ -41,6 +43,7 @@ Elementos já usados no vídeo: céu com nuvens, sol, cards turquesa com ícones
 - Nada em inglês nas artes.
 
 ## Pendências
+- Fotos autorizadas do Instagram para a campanha de 85s (substituir `campanha-85s/assets/fotos/foto-NN-*.jpg`, mesmos nomes).
 - Número do WhatsApp na tela final do vídeo e no post 3.
 - Confirmar os diferenciais reais para trocar os textos genéricos.
 - Fotos e vídeos reais do espaço e da equipe (com autorização de imagem dos pais).
