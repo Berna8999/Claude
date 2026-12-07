@@ -1,3 +1,5 @@
 node_modules/
 .hyperframes/
 renders/*-bruto.mp4
+renders/work-*/
+renders/.*hf-transaction*/
