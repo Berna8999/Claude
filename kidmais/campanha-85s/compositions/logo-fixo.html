@@ -1,0 +1,17 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    #lf-logo { position: absolute; left: 40px; top: 1400px; width: 150px; height: 150px; border-radius: 30px;
+      box-shadow: 0 8px 0 rgba(11,127,153,.45), 0 16px 28px rgba(10,79,97,.3); }
+  </style>
+  <div id="root" data-composition-id="logofixo" data-width="1080" data-height="1920">
+    <!-- assinatura da marca presente do início ao fim (canto inferior esquerdo, livre da interface do Reels) -->
+    <img id="lf-logo" src="assets/identidade-visual/logo.png" alt="Logo Kid Mais" data-layout-allow-safe-zone />
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#lf-logo", { scale: 0, rotation: -20 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2.2)" }, 0.15);
+    tl.to("#lf-logo", { y: -6, duration: 2, ease: "sine.inOut", yoyo: true, repeat: 41 }, 0.8);
+    window.__timelines["logofixo"] = tl;
+  </script>
+</template>

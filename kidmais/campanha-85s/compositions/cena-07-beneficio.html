@@ -7,15 +7,15 @@
     .c7-pl { position: absolute; left: 0; right: 0; top: 430px; text-align: center; font-size: 100px; }
     .c7-ln { position: absolute; left: 0; right: 0; top: 590px; text-align: center; font-size: 84px; }
     #c7-comp { position: absolute; left: 0; right: 0; top: 720px; text-align: center; font-size: 52px; font-weight: 600; color: #0a4f61; }
-    #c7-photo { position: absolute; left: 240px; top: 800px; width: 600px; height: 620px; }
-    #c7-cup { position: absolute; left: 120px; top: 1290px; width: 190px; height: 190px; }
+    #c7-photo { position: absolute; left: 330px; top: 810px; width: 420px; height: 434px; }
+    #c7-cup { position: absolute; left: 130px; top: 1050px; width: 180px; height: 180px; }
     .c7-cloud { position: absolute; width: 230px; height: 120px; }
   </style>
   <div id="root" data-composition-id="c7" data-width="1080" data-height="1920">
     <svg data-layout-allow-overflow id="c7-wave2" viewBox="0 0 2160 520" preserveAspectRatio="none"><path d="M0 80 Q135 0 270 80 T540 80 T810 80 T1080 80 T1350 80 T1620 80 T1890 80 T2160 80 V520 H0Z" fill="#7fd6f2" opacity=".9"/></svg>
     <svg data-layout-allow-overflow id="c7-wave" viewBox="0 0 2160 600" preserveAspectRatio="none"><path d="M0 120 Q135 40 270 120 T540 120 T810 120 T1080 120 T1350 120 T1620 120 T1890 120 T2160 120 V600 H0Z" fill="#13a5c4"/></svg>
 
-    <svg class="c7-cloud" id="c7-cl1" style="left:700px;top:1330px" viewBox="0 0 230 120"><path d="M50 110 Q8 110 10 78 Q12 50 46 52 Q50 14 96 16 Q138 16 146 50 Q186 40 204 70 Q226 110 180 110Z" fill="#fff"/></svg>
+    <svg class="c7-cloud" id="c7-cl1" style="left:770px;top:1080px" viewBox="0 0 230 120"><path d="M50 110 Q8 110 10 78 Q12 50 46 52 Q50 14 96 16 Q138 16 146 50 Q186 40 204 70 Q226 110 180 110Z" fill="#fff"/></svg>
     <svg class="c7-cloud" id="c7-cl2" style="left:380px;top:1560px;width:180px;height:94px" viewBox="0 0 230 120"><path d="M50 110 Q8 110 10 78 Q12 50 46 52 Q50 14 96 16 Q138 16 146 50 Q186 40 204 70 Q226 110 180 110Z" fill="#fff" opacity=".9"/></svg>
     <svg id="c7-cup" viewBox="0 0 100 100">
       <path class="c7-steam" d="M38 30 Q32 22 38 14 Q44 6 38 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
@@ -56,13 +56,13 @@
     tl.fromTo("#c7-lb", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.8)" }, 5.05);
     tl.to("#c7-mais", { scale: 1.08, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out" }, 4.95);
     // a foto encolhe para um selo; entram xícara e nuvens calmas
-    tl.to("#c7-photo", { scale: 0.6, y: 120, rotation: -4, duration: 0.8, ease: "power3.inOut" }, 5.0);
+    tl.to("#c7-photo", { scale: 0.78, y: 40, rotation: -4, duration: 0.8, ease: "power3.inOut" }, 5.0);
     tl.fromTo("#c7-comp", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 5.6);
     tl.fromTo("#c7-cup", { scale: 0, rotation: -20 }, { scale: 1, rotation: 0, duration: 0.6, ease: "back.out(2)" }, 5.5);
     tl.fromTo(".c7-steam", { y: 6, opacity: 0 }, { y: -6, opacity: 1, duration: 1, ease: "sine.inOut", yoyo: true, repeat: 3, stagger: 0.3 }, 5.8);
     tl.fromTo("#c7-cl1", { x: 300, opacity: 0 }, { x: 0, opacity: 1, duration: 1.4, ease: "power2.out" }, 5.4);
     tl.fromTo("#c7-cl2", { x: -300, opacity: 0 }, { x: 0, opacity: 1, duration: 1.4, ease: "power2.out" }, 5.7);
-    tl.to("#c7-photo", { y: 104, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 6.6);
+    tl.to("#c7-photo", { y: 28, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 6.6);
     window.__timelines["c7"] = tl;
   </script>
 </template>

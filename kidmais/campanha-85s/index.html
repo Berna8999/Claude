@@ -15,6 +15,7 @@
       .cena { z-index: 2; }
       #legendas { z-index: 6; }
       #transicoes { z-index: 9; }
+      #logofixo { z-index: 10; }
     </style>
   </head>
   <body>
@@ -39,6 +40,9 @@
 
       <!-- Transições entre cenas -->
       <div id="transicoes" class="host" data-composition-id="transicoes" data-composition-src="compositions/transicoes.html" data-start="0" data-duration="85" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <!-- Logo fixo do início ao fim -->
+      <div id="logofixo" class="host" data-composition-id="logofixo" data-composition-src="compositions/logo-fixo.html" data-start="0" data-duration="85" data-track-index="4" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
 
       <!-- Narração: um único MP3, cada frase na sua cena -->
       <audio id="vo1" src="assets/audio/narracao-kidmais.mp3" data-start="0.5" data-media-start="0" data-duration="7.4" data-volume="1" data-fade-out="0.05" data-track-index="5"></audio>
