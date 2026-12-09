@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Votação da Formatura</title>
+<meta name="claude:search" content="Protótipo de votação secreta para escolher a empresa de formatura da turma. Cada aluno recebe um link de uso único, escolhe entre Virazom e Ticomia e confirma; o link fica indisponível depois de usado. Um painel da comissão mostra os links, quais já foram usados e o placar. Parece uma cédula eleitoral em tons de bordô e dourado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: festivo mas sério — é uma eleição, cada voto conta e é secreto.
+IDEA: uma cédula de votação impressa, destacada de um bloco, com o selo da turma.
+PICTURE: a própria cédula: duas opções grandes, carimbo de "voto registrado".
+COLOUR and TYPE: bordô de beca (#6d1a36) dominante, papel branco, dourado de capelo como acento; Fraunces + Public Sans.
+LAYOUT: faixa bordô no topo com título modesto, cédula centralizada numa coluna calma; painel em lista.
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4eef0,#1c0b12);--paper:light-dark(#ffffff,#2a121b);--ink:light-dark(#22101a,#f6ecef);
+  --soft:light-dark(#6b5560,#c7aeb8);--line:light-dark(#e3d6db,#4a2533);
+  --wine:#6d1a36;--wine2:light-dark(#8e2448,#c24a72);--gold:#e0a82e;--ok:light-dark(#1f6b45,#6fd3a0);--bad:light-dark(#a3281f,#ff8a7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--wine);color:#fff;padding:22px max(5vw,16px) 74px}
+.top{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.top svg{flex:none;width:44px;height:44px}
+h1{font:800 clamp(26px,5vw,36px)/1.05 Fraunces,Georgia,serif;margin:0;text-wrap:balance}
+.top p{margin:2px 0 0;opacity:.85;font-size:15px}
+main{max-width:640px;margin:-52px auto 40px;padding:0 16px}
+.card{background:var(--paper);border-radius:18px;box-shadow:0 1px 0 var(--line),0 18px 40px -22px #3a0a1c80;padding:clamp(20px,5vw,34px);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:10px;background:radial-gradient(circle at 6px -2px,var(--bg) 5px,transparent 6px) 0 0/16px 10px repeat-x}
+h2{font:600 24px/1.15 Fraunces,Georgia,serif;margin:6px 0 6px}
+.muted{color:var(--soft);margin:0 0 20px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:460px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{appearance:none;font:inherit;color:inherit;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:18px;min-height:132px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:border-color .15s,transform .15s}
+.opt:hover{border-color:var(--wine2)}
+.opt:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt[aria-pressed=true]{border-color:var(--wine2);background:color-mix(in srgb,var(--wine2) 9%,var(--paper))}
+.box{width:30px;height:30px;border:2px solid var(--soft);border-radius:8px;display:grid;place-items:center}
+.opt[aria-pressed=true] .box{border-color:var(--wine2);background:var(--wine2)}
+.opt[aria-pressed=true] .box::after{content:"";width:12px;height:7px;border:3px solid #fff;border-top:0;border-right:0;transform:translateY(-2px) rotate(-45deg)}
+.name{font:800 26px/1.1 Fraunces,Georgia,serif}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;align-items:center}
+.btn{appearance:none;border:0;font:700 16px "Public Sans",sans-serif;border-radius:12px;padding:0 22px;min-height:48px;cursor:pointer;background:var(--wine);color:#fff}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.sm{min-height:44px;padding:0 14px;font-size:15px}
+input{font:600 18px "Public Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:0 14px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);flex:1 1 180px}
+.stamp{width:150px;height:150px;margin:6px auto 14px;display:block}
+.stamp circle,.stamp path{fill:none;stroke:var(--ok);stroke-width:5}
+.center{text-align:center}
+.alert{display:flex;gap:12px;align-items:flex-start}
+.alert b{font:800 30px/1 Fraunces,serif;color:var(--bad)}
+.lock{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--soft);margin-top:22px;border-top:1px dashed var(--line);padding-top:16px}
+.proto{font-size:13px;color:var(--soft);text-align:center;margin:18px 0 0}
+.proto a,.link{color:var(--wine2);font-weight:600}
+table{width:100%;border-collapse:collapse;margin:8px 0 6px}
+td,th{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+th{font-size:13px;color:var(--soft);font-weight:600}
+code{font:700 15px ui-monospace,Menlo,monospace;letter-spacing:.05em}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;white-space:nowrap}
+.free{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.used{background:color-mix(in srgb,var(--soft) 18%,transparent);color:var(--soft)}
+.bars{display:grid;gap:12px;margin:10px 0 4px}
+.bar b{display:flex;justify-content:space-between;font-weight:700}
+.track{height:14px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:4px}
+.fill{height:100%;background:var(--wine2);border-radius:99px;transition:width .4s}
+.bar:nth-child(2) .fill{background:var(--gold)}
+h3{font:600 19px Fraunces,serif;margin:26px 0 4px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8 2 18l22 10 22-10Z" fill="#fff"/><path d="M11 23v9c0 4 6 7 13 7s13-3 13-7v-9l-13 6Z" fill="#f1dbe3"/><path d="M42 20v12" stroke="#e0a82e" stroke-width="3" stroke-linecap="round"/><circle cx="42" cy="34" r="3" fill="#e0a82e"/></svg>
+  <div><h1>Votação da formatura</h1><p>Escolha da empresa de formatura · voto secreto</p></div>
+</div></header>
+<main><div class="card" id="app" aria-live="polite"><p class="muted">Carregando…</p></div>
+<p class="proto">Protótipo: os votos ficam guardados só neste navegador. <a href="#painel" id="toPanel">Painel da comissão</a></p></main>
+<script>
+{
+// ---- Configuração do protótipo ----
+const EMPRESAS = ["Virazom", "Ticomia"];
+const CODIGOS = ["K7QX2M", "P3HD9W", "T8RN4C", "B2LF7Y", "M9JS3E"]; // 5 links de teste
+const KEY = "votacao-formatura-v1";
+
+// ---- Armazenamento (no protótipo: navegador; na versão final: Firebase) ----
+// Guardamos SÓ: (1) hashes dos códigos usados, em ordem embaralhada, e (2) o placar somado.
+// Nunca fica salvo "código X votou na empresa Y" — por isso o voto é secreto.
+const mem = { used: [], placar: Object.fromEntries(EMPRESAS.map(e => [e, 0])) };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.used && s.placar) Object.assign(mem, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} }
+async function hash(code) {
+  try { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("formatura:" + code));
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); }
+  catch (e) { let h = 0; for (const c of "formatura:" + code) h = (h * 31 + c.charCodeAt(0)) | 0; return "f" + h; }
+}
+const norm = s => (s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+async function status(code) {
+  if (!CODIGOS.includes(code)) return "invalido";
+  return mem.used.includes(await hash(code)) ? "usado" : "livre";
+}
+async function votar(code, empresa) {
+  if (await status(code) !== "livre" || !EMPRESAS.includes(empresa)) return false;
+  mem.used.push(await hash(code)); mem.used.sort(); // ordenado: não revela quem votou primeiro
+  mem.placar[empresa]++; save(); return true;
+}
+
+// ---- Telas ----
+const app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const lockNote = `<div class="lock"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Seu voto é secreto: o sistema não guarda qual link votou em qual empresa.</div>`;
+let escolha = null, codigoAtual = null;
+
+function telaSemCodigo(msg) {
+  app.innerHTML = `<h2>Abra o seu link de votação</h2>
+  <p class="muted">${msg || "Cada aluno recebeu um link único no privado. Se preferir, cole aqui o código que aparece no final do link."}</p>
+  <form id="f" class="row"><input id="cod" aria-label="Código de votação" placeholder="Ex.: K7QX2M" autocomplete="off" maxlength="12"><button class="btn">Continuar</button></form>${lockNote}`;
+  document.getElementById("f").addEventListener("submit", e => { e.preventDefault(); const c = norm(document.getElementById("cod").value); if (c) location.hash = c; });
+}
+function telaErro(titulo, texto) {
+  app.innerHTML = `<div class="alert"><b>!</b><div><h2>${titulo}</h2><p class="muted">${texto}</p></div></div>
+  <div class="row"><button class="btn ghost" id="voltar">Usar outro link</button></div>`;
+  document.getElementById("voltar").addEventListener("click", () => { location.hash = "inicio"; });
+}
+function telaCedula() {
+  app.innerHTML = `<h2>Qual empresa vai fazer a nossa formatura?</h2>
+  <p class="muted">Marque uma opção. Depois de confirmar, não dá para mudar o voto.</p>
+  <div class="opts">${EMPRESAS.map(e => `<button class="opt" type="button" data-e="${esc(e)}" aria-pressed="${escolha === e}"><span class="box"></span><span class="name">${esc(e)}</span></button>`).join("")}</div>
+  <div class="row"><button class="btn" id="go" ${escolha ? "" : "disabled"}>Revisar voto</button></div>${lockNote}`;
+  app.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => { escolha = b.dataset.e; telaCedula(); app.querySelector(`[data-e="${CSS.escape(escolha)}"]`).focus(); }));
+  document.getElementById("go").addEventListener("click", telaConfirma);
+}
+function telaConfirma() {
+  app.innerHTML = `<h2>Confirma o seu voto?</h2>
+  <p class="muted">Você está votando em:</p>
+  <p class="name" style="font-size:40px;margin:0 0 6px;color:var(--wine2)">${esc(escolha)}</p>
+  <p class="muted">Este link será desativado assim que você confirmar.</p>
+  <div class="row"><button class="btn" id="ok">Confirmar voto</button><button class="btn ghost" id="back">Voltar</button></div>`;
+  document.getElementById("back").addEventListener("click", telaCedula);
+  document.getElementById("ok").addEventListener("click", async e => {
+    e.target.disabled = true;
+    if (await votar(codigoAtual, escolha)) telaFeito();
+    else telaErro("Este link já foi usado", "Não foi possível registrar: este link já tinha sido usado.");
+  });
+}
+function telaFeito() {
+  escolha = null;
+  app.innerHTML = `<div class="center"><svg class="stamp" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><path d="M30 52l14 13 27-30"/></svg>
+  <h2>Voto registrado!</h2><p class="muted">Obrigado por votar. Seu link agora está desativado e o resultado sai quando a comissão encerrar a votação.</p></div>`;
+}
+async function telaPainel() {
+  const total = EMPRESAS.reduce((s, e) => s + mem.placar[e], 0);
+  const rows = await Promise.all(CODIGOS.map(async c => [c, await status(c)]));
+  app.innerHTML = `<h2>Painel da comissão</h2>
+  <p class="muted">${total} de ${CODIGOS.length} links já usados. Na versão final este painel fica protegido por senha e o placar só aparece quando a votação for encerrada.</p>
+  <h3>Placar</h3><div class="bars">${EMPRESAS.map(e => { const p = total ? Math.round(mem.placar[e] * 100 / total) : 0;
+    return `<div class="bar"><b><span>${esc(e)}</span><span>${mem.placar[e]} voto${mem.placar[e] === 1 ? "" : "s"} · ${p}%</span></b><div class="track"><div class="fill" style="width:${p}%"></div></div></div>`; }).join("")}</div>
+  <h3>Links de teste</h3>
+  <table><thead><tr><th>Código</th><th>Situação</th><th></th></tr></thead><tbody>
+  ${rows.map(([c, s]) => `<tr><td><code>${c}</code></td><td><span class="tag ${s === "livre" ? "free" : "used"}">${s === "livre" ? "Disponível" : "Já usado"}</span></td><td style="text-align:right"><a class="link" href="#${c}">Abrir link</a></td></tr>`).join("")}
+  </tbody></table>
+  <p class="muted" style="font-size:14px">O painel mostra se um link foi usado, mas nunca em quem ele votou.</p>
+  <div class="row"><button class="btn ghost sm" id="reset">Zerar votação de teste</button><a class="link" href="#inicio">Ver tela do aluno</a></div>`;
+  const r = document.getElementById("reset");
+  r.addEventListener("click", () => {
+    if (r.dataset.armed) { mem.used = []; EMPRESAS.forEach(e => mem.placar[e] = 0); save(); telaPainel(); }
+    else { r.dataset.armed = 1; r.textContent = "Clique de novo para confirmar"; }
+  });
+}
+
+// ---- Rotas: link real usa ?v=CODIGO; no protótipo também aceita #CODIGO ----
+async function route() {
+  load(); escolha = null;
+  const h = location.hash.slice(1);
+  if (h === "painel") return telaPainel();
+  const q = new URLSearchParams(location.search).get("v");
+  const code = norm(h && h !== "inicio" ? h : q);
+  if (!code) return telaSemCodigo();
+  const s = await status(code);
+  codigoAtual = code;
+  if (s === "invalido") telaErro("Link inválido", "Este link não existe. Confira se copiou o link inteiro que a comissão enviou.");
+  else if (s === "usado") telaErro("Este link já foi usado", "Cada link vale para um único voto, e este já foi utilizado. Se você não votou, fale com a comissão.");
+  else telaCedula();
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+}
+</script>
+</body>
+</html>
