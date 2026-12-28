@@ -41,7 +41,7 @@ main{padding:22px max(16px,3vw);max-width:1500px;margin:auto}
 .k strong{font-size:27px;font-weight:800;line-height:1}.k span{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}.k small{font-size:13px;font-weight:400;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .k.o{background:var(--blue);border-color:var(--blue);color:#fff}.k.r{background:var(--yel);border-color:#d9a800;color:#2b1f00}
 .k.l{background:repeating-linear-gradient(45deg,light-dark(#ddd7d9,#4a3f43) 0 7px,light-dark(#f5f2f3,#2d2528) 7px 16px)}
-.k.l span,.k.l small{background:var(--bg);padding:0 4px;border-radius:4px;width:fit-content}
+.k.l span,.k.l small{background:var(--bg);padding:0 4px;border-radius:4px;width:fit-content;max-width:100%}.k div{width:100%}
 .k.sel{outline:4px solid var(--act);outline-offset:2px}
 #panel{position:sticky;top:14px;background:var(--pale);border-radius:18px;padding:20px;display:grid;gap:14px;max-height:calc(100vh - 110px);overflow:auto}
 .row{display:flex;justify-content:space-between;gap:12px;align-items:center}.row.w{flex-wrap:wrap}
@@ -127,7 +127,7 @@ function drawRooms(){
  const all=rooms.map(r=>({...r,s:stat(r.n)})),q=$('q').value;
  $('filt').innerHTML=Object.entries(ST).map(([k,n])=>`<button data-act="filter" data-k="${k}" aria-pressed="${filter===k}"><i class="dot ${k}"></i>${n} <b>${all.filter(r=>r.s===k).length}</b></button>`).join('')+(filter?'<button class="link" data-act="filter" data-k="">Mostrar todos</button>':'');
  const L=all.filter(r=>(!filter||r.s===filter)&&(!q.trim()||match(stay(r.n)||due(r.n)||{room:r.n,name:''},q)));
- $('rooms').innerHTML=L.map(r=>{const g=stay(r.n)||due(r.n);return`<button class="k ${r.s} ${sel===r.n?'sel':''}" data-act="room" data-n="${r.n}" title="${esc(g?g.name:r.name)}"><strong>${r.n}</strong><div><span>${esc(g?g.name:ST[r.s])}</span><small>${esc(g?label(g):r.name)}</small></div></button>`}).join('')||'<p>Nenhum quarto encontrado. Confira o nome ou limpe a busca.</p>'}
+ $('rooms').innerHTML=L.map(r=>{const g=stay(r.n)||due(r.n);return`<button class="k ${r.s} ${sel===r.n?'sel':''}" data-act="room" data-n="${r.n}" title="${esc(g?g.name:r.name)}"><strong>${r.n}</strong><div><span>${esc(g?g.name:ST[r.s])}</span><small>${esc(g?label(g):r.name.replace(/( \+ \d) .*/,'$1'))}</small></div></button>`}).join('')||'<p>Nenhum quarto encontrado. Confira o nome ou limpe a busca.</p>'}
 function drawPanel(){
  const P=$('panel');P.classList.toggle('open',!!sel);
  if(!sel){const t=today(),a=S.res.filter(r=>r.st==='res'&&r.in<=t),b=S.res.filter(r=>r.st==='in'&&r.out<=t),li=(x,e)=>x.length?`<div class="list">${x.map(r=>`<button data-act="room" data-n="${r.room}"><span>${esc(r.name)}</span><b>${r.room}</b></button>`).join('')}</div>`:`<p class="help">${e}</p>`;
